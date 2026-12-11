@@ -111,7 +111,11 @@ O último comando lê os quatro arquivos de `dataset/rossmann-store-sales/` sem 
 
 A execução desta conferência foi verificada em Omarchy Linux com CPython 3.12.16. Os comandos para Windows ainda precisam de teste nesta versão. A recuperação no Databricks permanece pendente.
 
-O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação dos canvas, na verificação das fórmulas e na implementação, documentação e revisão dos testes e da conferência local. A avaliação das premissas e as decisões sobre o modelo cabem aos integrantes.
+### Regras temporais para a futura base analítica
+
+A mesma suíte de testes exercita a grade de 48 dias, a disponibilidade de vendas anteriores por loja e as restrições de cronologia. Os exemplos fictícios comparam atrasos de 0, 1 e 2 dias. O [dicionário preliminar de variáveis](docs/dicionario_features.md) descreve as entradas permitidas e os campos que exigem comprovação de disponibilidade. A seleção dos cortes e a execução da base analítica com dados reais dependem da procedência e do versionamento dos arquivos de origem.
+
+O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação dos canvas, na verificação das fórmulas e na implementação, documentação e revisão dos testes, da conferência local e das regras temporais. A avaliação das premissas e as decisões sobre o modelo cabem aos integrantes.
 
 ---
 
