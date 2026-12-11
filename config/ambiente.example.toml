@@ -1,0 +1,3 @@
+# Caminho relativo à raiz do projeto. O diagnóstico não abre a base.
+[paths]
+dataset = "dataset/rossmann-store-sales"

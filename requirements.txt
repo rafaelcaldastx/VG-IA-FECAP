@@ -1,0 +1,3 @@
+# Diagnóstico local com CPython 3.12, versão de referência em .python-version.
+# Sem pacotes externos. tomllib, pathlib, sqlite3 e unittest vêm com Python.
+# Adicionar aqui versões exatas quando novas etapas exigirem dependências.
