@@ -56,3 +56,13 @@ transformada = estado.transformar(
 O componente mantém a unidade das vendas anteriores, sem escalonamento nem truncamento, para os primeiros modelos de árvore. Qualquer transformação adicional para outra família precisa ser ajustada no treino. A transformação foi exercitada com casos fictícios. A execução sobre a ABT versionada ainda precisa ser registrada antes de usar a saída em um experimento.
 
 Houve apoio do OpenAI Codex na implementação, documentação, testes e revisão.
+
+
+## Cortes materializados no Databricks (Onda 2)
+
+- **Tabela base:** `workspace.rossmann.abt_rossmann` (sem `Customers`, com lags por loja `sales_lag_7d`, `sales_lag_28d` e `sales_ma_28d_lag8`)
+- **Partições cronológicas:**
+  - `workspace.rossmann.abt_treino`: `857.764` linhas (`2013-01-01` a `2015-03-10`, `1.115` lojas)
+  - `workspace.rossmann.abt_validacao`: `53.520` linhas (`2015-03-11` a `2015-04-27`, `1.115` lojas)
+  - `workspace.rossmann.abt_teste`: `53.520` linhas (`2015-04-28` a `2015-06-14`, `1.115` lojas)
+  - `workspace.rossmann.abt_oot`: `52.405` linhas (`2015-06-15` a `2015-07-31`, `1.115` lojas)
