@@ -6,7 +6,7 @@ O ensaio usa versões, decisões, entradas e previsões fictícias. Ele demonstr
 
 1. Consultar o alias uma vez, fixar a versão numérica e o digest do manifesto e carregar o preditor pela versão fixada.
 2. Conferir a decisão dessa versão, o horário de emissão e a zona civil do primeiro alvo. Vincular cada previsão à sua chave de loja, origem, data-alvo e horizonte.
-3. Repetir as mesmas entradas com a segunda versão de ensaio. Retornar à primeira versão, desde que ela continue elegível, e comparar as previsões por chave com as da primeira execução.
+3. Repetir as mesmas entradas com a segunda versão de ensaio. Retornar à primeira versão com autorização específica que identifique o alias, a versão atual e a de destino, além do responsável, da evidência e do horário. A versão de destino deve continuar elegível, e as previsões devem coincidir por chave com as da primeira execução.
 
 O módulo [inferencia_lote.py](../src/inferencia_lote.py) recebe funções de resolução e carregamento. O carregador recebe o nome, a versão numérica e o digest fixados, e devolve o preditor e sua identidade. O retorno registra a emissão em UTC, a identidade e as previsões na ordem da grade. No ensaio, o preditor simulado devolve as previsões diretamente por chave. No Databricks, essa adaptação precisará associar as entradas da ABT, a assinatura e o artefato recuperado às mesmas chaves.
 

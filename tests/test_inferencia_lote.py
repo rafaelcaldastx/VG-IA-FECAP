@@ -16,10 +16,12 @@ from src.governanca_modelo import (
     VersaoDelta,
 )
 from src.inferencia_lote import (
+    AutorizacaoRetorno,
     IdentidadeVersao,
     ModeloEnsaio,
     VersaoEnsaio,
     executar_lote_ensaio,
+    executar_retorno_ensaio,
 )
 
 ORIGEM = date(2025, 4, 2)
@@ -108,20 +110,45 @@ class InferenciaLoteTest(unittest.TestCase):
         primeiro = self.executar()
         self.resolver.return_value = self.b
         segundo = self.executar(emissao_em=horario(16))
-        # O teste atualiza o apontador fictício com uma decisão distinta para o retorno.
-        self.resolver.return_value = replace(
-            self.a, decisao=replace(
-                self.a.decisao, evidencia="decisao-ficticia-de-retorno", decidida_em=horario(17),
-            ),
-            publicada_em=horario(18),
+        # A aprovação de A permanece, com autorização separada para B → A.
+        self.resolver.return_value = replace(self.a, publicada_em=horario(18))
+        autorizacao = AutorizacaoRetorno(
+            ALIAS, segundo.identidade, primeiro.identidade,
+            APROVADOR_AUTORIZADO, "autorizacao-ficticia-de-retorno", horario(17),
         )
-        terceiro = self.executar(emissao_em=horario(19))
+        terceiro = executar_retorno_ensaio(
+            primeiro, segundo, autorizacao, emissao_em=horario(19),
+            zona_civil=ZONA_CIVIL, resolver_alias=self.resolver, carregar_versao=self.carregar,
+        )
         self.assertEqual([lote.identidade.versao for lote in (primeiro, segundo, terceiro)], [1, 2, 1])
         self.assertNotEqual(primeiro.previsoes, segundo.previsoes)
         self.assertEqual(primeiro.previsoes, terceiro.previsoes)
         self.assertEqual(primeiro.identidade, terceiro.identidade)
         self.assertEqual(self.resolver.call_count, 3)
         self.assertEqual(self.carregar.call_count, 3)
+
+    def test_retorno_exige_autorizacao_propria_e_compativel(self):
+        primeiro = self.executar()
+        self.resolver.return_value = self.b
+        segundo = self.executar(emissao_em=horario(16))
+        self.resolver.return_value = replace(self.a, publicada_em=horario(18))
+        autorizacao = AutorizacaoRetorno(
+            ALIAS, segundo.identidade, primeiro.identidade,
+            APROVADOR_AUTORIZADO, "autorizacao-ficticia-de-retorno", horario(17),
+        )
+        for prova, erro in (
+            (None, "autorização específica"),
+            (replace(autorizacao, destino=segundo.identidade), "versões"),
+            (replace(autorizacao, alias="outro"), "alias"),
+            (replace(autorizacao, autorizada_em=horario(18)), "preceder a publicação"),
+            (replace(autorizacao, evidencia=" "), "evidência"),
+        ):
+            with self.subTest(prova=prova), self.assertRaisesRegex(ValueError, erro):
+                executar_retorno_ensaio(
+                    primeiro, segundo, prova, emissao_em=horario(19), zona_civil=ZONA_CIVIL,
+                    resolver_alias=self.resolver, carregar_versao=self.carregar,
+                )
+        self.assertEqual(self.carregar.call_count, 2)
 
     def test_alias_ausente_nao_carrega_modelo(self):
         self.resolver.return_value = None
