@@ -55,14 +55,26 @@ class TestAvaliarPainel(unittest.TestCase):
         b = avaliar_painel(grade, vendas, ref, previsoes(grade, [9, 100, 120]))
         self.assertEqual(a, b)
 
-    def test_grade_com_mesma_loja_e_alvo_em_duas_origens(self):
+    def test_mesma_loja_e_alvo_de_origens_distintas_sao_avaliados_separadamente(self):
         primeira = chave(1, 2)
         segunda = chave(1, 1, ORIGEM + timedelta(days=1))
-        grade = [primeira, segunda]
-        ref = previsoes(grade, [8, 12])
-        vendas = [Venda(k, 10, True) for k in grade]
-        r = avaliar_painel(grade, vendas, reversed(ref), ref)
-        self.assertEqual((r.rotulos_maduros, r.referencia.mae), (2, 2))
+        for k, valor in ((primeira, 8), (segunda, 12)):
+            p = [Previsao(k, valor)]
+            r = avaliar_painel([k], [Venda(k, 10, True)], p, p)
+            self.assertEqual((r.rotulos_maduros, r.referencia.mae), (1, 2))
+        with self.assertRaisesRegex(ValueError, "cada origem"):
+            avaliar_painel([primeira, segunda], [], [], [])
+
+    def test_bloqueia_agregacao_que_ocultaria_origem_sem_vendas_maduras(self):
+        primeira_grade = [chave(i) for i in range(1, 20)]
+        segunda_grade = [chave(1, origem=ORIGEM + timedelta(days=1))]
+        grade = primeira_grade + segunda_grade
+        vendas = [Venda(k, 10, True) for k in primeira_grade]
+        p = previsoes(grade, [8] * 20)
+        with self.assertRaisesRegex(ValueError, "cada origem"):
+            avaliar_painel(grade, vendas, p, p)
+        r = avaliar_painel(segunda_grade, [], p[-1:], p[-1:])
+        self.assertIn("cobertura_de_vendas_abaixo_de_95_porcento", r.motivos_suspensao)
 
     def test_percentuais_indefinidos_com_vendas_zero_e_negativos_limitados(self):
         grade = [chave(1), chave(2)]

@@ -154,17 +154,19 @@ def avaliar_painel(
     referencia: Iterable[Previsao],
     candidato: Iterable[Previsao],
 ) -> Comparacao:
-    """Compara dois métodos na grade declarada. Recebe maturidade aferida a montante.
+    """Compara dois métodos na grade declarada de uma origem. Recebe maturidade aferida a montante.
 
     Chaves de venda ausentes são permitidas. Ambos os métodos devem prever a grade
     completa. O retorno contém diagnósticos e métricas para análise, sem seleção.
     """
     grade = tuple(grade_esperada)
+    if any(not isinstance(chave, Chave) for chave in grade):
+        raise ValueError("Cada posição deve usar uma chave completa do painel.")
     chaves = set(grade)
     if not grade or len(chaves) != len(grade):
         raise ValueError("A grade deve ter chaves únicas e pelo menos uma posição.")
-    if any(not isinstance(chave, Chave) for chave in grade):
-        raise ValueError("Cada posição deve usar uma chave completa do painel.")
+    if any(chave.origem != grade[0].origem for chave in grade):
+        raise ValueError("Avalie cada origem em uma chamada separada.")
 
     rotulos = _vendas(vendas, chaves)
     pred_ref, ajustes_ref = _previsoes(referencia, chaves, "referência")

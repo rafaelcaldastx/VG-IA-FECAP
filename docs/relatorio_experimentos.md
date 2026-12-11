@@ -1,6 +1,6 @@
 # Preparação da avaliação das previsões Rossmann
 
-O avaliador compara previsões já calculadas sobre uma única janela e o mesmo conjunto de vendas confirmadas. A grade esperada identifica loja, origem, data prevista e horizonte. O contrato exige previsões de ambos os métodos para toda a grade e vendas válidas e maduras para pelo menos 95% dela. A origem fixa e o horizonte de 48 dias seguem a [ficha da variável-alvo](ficha_target_dataset.md). Os limiares de escolha seguem o [contrato ratificado](canvas_produto_ia.md#contrato-de-decisão-ratificado).
+O avaliador compara previsões já calculadas sobre uma única origem por chamada e usa o mesmo conjunto de vendas confirmadas. A grade esperada identifica loja, origem, data prevista e horizonte. O contrato exige previsões de ambos os métodos para toda a grade e vendas válidas e maduras para pelo menos 95% dela. A origem fixa e o horizonte de 48 dias seguem a [ficha da variável-alvo](ficha_target_dataset.md). Os limiares de escolha seguem o [contrato ratificado](canvas_produto_ia.md#contrato-de-decisão-ratificado).
 
 ## Interface
 
