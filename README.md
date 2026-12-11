@@ -69,7 +69,7 @@ VG-IA-FECAP/
 │   ├── ficha_target_dataset.md # Definição da target, janelas, hashes e exclusões por leakage (Aula 2)
 │   ├── dicionario_features.md  # Dicionário de features v1 e justificativa de negócio (Aula 3)
 │   ├── relatorio_experimentos.md # Comparação de execuções (treino x validação x teste x OOT) (Aula 4)
-│   ├── model_card.md           # Model Card oficial do modelo campeão (Aula 5)
+│   ├── model_card.md           # Roteiro do Model Card para versão registrada (Aula 5)
 │   └── plano_monitoramento.md  # Plano de monitoramento, gatilhos de drift e governança contínua (Aula 6)
 ├── models/
 │   └── metadados_v1.json       # Metadados do modelo registrado e linhagem (lineage)
@@ -90,7 +90,7 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 | **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | [Ficha parcial e diagnóstico de cobertura](docs/ficha_target_dataset.md). [Consulta e calendário candidato](docs/abt_rossmann.md). Maturação, cortes finais e materialização Delta pendentes. |
 | **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | [Dicionário](docs/dicionario_features.md) e [pipeline](src/pipeline_rossmann.py). Ajuste no treino real pendente.               |
 | **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | [Preparação da avaliação](docs/relatorio_experimentos.md). Runs MLflow pendentes.        |
-| **5. Registro e Aprovação**     | Aula 5 | Registro no **Unity Catalog** (`@champion` e `@challenger`), tags de linhagem, aprovação independente e **Model Card**                                       | `docs/model_card.md` / Versão `[PREENCHER]`                        |
+| **5. Registro e Aprovação**     | Aula 5 | Registro no **Unity Catalog** (`@champion` e `@challenger`), tags de linhagem, aprovação independente e **Model Card**                                       | [Roteiro do Model Card](docs/model_card.md). Versão registrada e decisão pendentes.                        |
 | **6. Monitoramento e Drift**    | Aula 6 | Detecção de *data/concept drift* (PSI, KS, queda de performance), plano de monitoramento com responsáveis e gatilhos de retreino/rollback                    | `docs/plano_monitoramento.md`                                      |
 | **7. Apresentação Final**       | Aula 7 | Apresentação para banca/comitê não técnico + demonstração no Databricks                                                                                      | `[PREENCHER link]`                                                 |
 
