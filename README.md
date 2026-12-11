@@ -55,7 +55,11 @@ Se a cópia faltar ou não puder ser usada, o grupo suspenderá a operação afe
 
 ```text
 VG-IA-FECAP/
-├── config/rossmann_v1.json     # Tamanhos e hashes dos quatro CSVs
+├── config/
+│   ├── ambiente.example.toml # Configuração do diagnóstico
+│   └── rossmann_v1.json       # Tamanhos e hashes dos quatro CSVs
+├── sql/                        # Consulta de diagnóstico
+├── evidence/                   # Evidências técnicas sanitizadas
 ├── src/                        # Validação local de estrutura, chaves e calendário
 ├── tests/                      # Testes com casos fictícios
 ├── notebooks/                  # Notebooks e pipeline no Databricks
@@ -82,7 +86,7 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 
 | Etapa                           | Aula   | Entregável                                                                                                                                                   | Evidência / Versão                                                 |
 | ------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). [Hashes verificados](config/rossmann_v1.json). Origem e termos pendentes. |
+| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). [Hashes verificados](config/rossmann_v1.json). [Diagnóstico de ambiente](evidence/ambiente.md). Origem e termos pendentes. |
 | **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | [Ficha parcial e diagnóstico de cobertura](docs/ficha_target_dataset.md). Maturação, ABT, cortes e Delta pendentes. |
 | **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | `docs/dicionario_features.md` / Commit `[PREENCHER]`               |
 | **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | `docs/relatorio_experimentos.md` / MLflow Run `[PREENCHER]`        |
@@ -111,11 +115,39 @@ O último comando lê os quatro arquivos de `dataset/rossmann-store-sales/` sem 
 
 A execução desta conferência foi verificada em Omarchy Linux com CPython 3.12.16. Os comandos para Windows ainda precisam de teste nesta versão. A recuperação no Databricks permanece pendente.
 
+<a id="reproducao"></a>
+
+### Diagnóstico da fundação em Linux e Windows
+
+Use CPython 3.12 com venv, pip e SQLite. A [versão local de referência](.python-version) é 3.12.16. Abra o terminal na raiz de uma cópia limpa do projeto, de preferência em uma pasta com espaços e acentos. Execute a coluna do seu sistema, na ordem. A ativação do ambiente é dispensável.
+
+| Etapa | Omarchy Linux | Windows |
+|---|---|---|
+| Criar ambiente | `python3.12 -m venv .venv` | `py -3.12 -m venv .venv` |
+| Conferir dependências | `.venv/bin/python -m pip install --no-index -r requirements.txt` | `.venv\Scripts\python.exe -m pip install --no-index -r requirements.txt` |
+| Checar consistência | `.venv/bin/python -m pip check` | `.venv\Scripts\python.exe -m pip check` |
+| Executar diagnóstico | `.venv/bin/python -X utf8 src/ambiente.py` | `.venv\Scripts\python.exe -X utf8 src/ambiente.py` |
+| Executar testes | `.venv/bin/python -X utf8 -m unittest discover -s tests -v` | `.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v` |
+
+Se o Python 3.12 estiver disponível por outro caminho, use esse executável na primeira linha. No Omarchy com uv disponível, uma alternativa local é executar `uv python install 3.12.16 --install-dir .python-local --no-bin --no-registry` e usar o Python da subpasta `bin` dessa instalação para criar a venv.
+
+Espere `venv OK`, `2 linhas | soma 3 | ação | OK` e os testes com `OK`. O [workflow](.github/workflows/ambiente.yml) repete o diagnóstico com Python 3.12 em Ubuntu e Windows a cada push se o GitHub Actions estiver habilitado. Confira os dois resultados em Actions pelo hash do commit.
+
+A configuração padrão é [ambiente.example.toml](config/ambiente.example.toml). Para personalizar, copie para `config/ambiente.local.toml` e use uma subpasta relativa de `dataset/` com separador `/`. A referência do projeto é `dataset/rossmann-store-sales`. O diagnóstico resolve o caminho sem abrir a base. Mantenha dados, segredos e saídas sensíveis fora do Git. Antes de enviar dados para a nuvem, confirme origem e permissões.
+
+### Databricks Free Edition
+
+1. Registre o commit com `git rev-parse HEAD`. No **Workspace**, abra o menu de uma pasta privada, selecione **Import** e escolha somente [notebooks/00_ambiente.py](notebooks/00_ambiente.py) em formato fonte. Confira se aparecem três células, com introdução, Python e SQL. [Guia de importação](https://docs.databricks.com/aws/en/notebooks/notebook-export-import).
+2. Conecte o notebook a compute serverless. No painel **Environment**, escolha uma base Standard com Python 3.12, como a [versão 5](https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/five), se disponível. Aplique a mudança. Não há pacotes adicionais, arquivos de dados ou catálogo a configurar para a consulta de constantes.
+3. Execute **Run all**. A célula Python informa hora UTC, versão e `Python OK | ação`. A célula SQL deve mostrar uma linha com `linhas = 2`, `total = 3` e `texto = ação`. Se houver falha, registre a célula e o erro sanitizado.
+4. Separadamente, no **Catalog Explorer**, consulte **Permissions** no catálogo e no schema destinados ao grupo. Verifique `USE CATALOG` no catálogo e `USE SCHEMA` e `CREATE MODEL` no schema, incluindo herança. Se não houver destino definido ou acesso à consulta, marque como pendente. Não altere privilégios nem crie objetos.
+5. Guarde commit, data e fuso, executor, referência da execução, versão do ambiente, Python, resultados por célula e situação de cada permissão. Remova identificadores sensíveis e tokens. O teste não comprova ingestão Delta, MLflow, registro ou monitoramento.
+
 ### Regras temporais para a futura base analítica
 
 A mesma suíte de testes exercita a grade de 48 dias, a disponibilidade de vendas anteriores por loja e as restrições de cronologia. Os exemplos fictícios comparam atrasos de 0, 1 e 2 dias. O [dicionário preliminar de variáveis](docs/dicionario_features.md) descreve as entradas permitidas e os campos que exigem comprovação de disponibilidade. A seleção dos cortes e a execução da base analítica com dados reais dependem da procedência e do versionamento dos arquivos de origem.
 
-O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação dos canvas, na verificação das fórmulas e na implementação, documentação e revisão dos testes, da conferência local e das regras temporais. A avaliação das premissas e as decisões sobre o modelo cabem aos integrantes.
+O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação dos canvas, na verificação das fórmulas e na implementação, documentação e revisão dos testes, do diagnóstico de ambiente, da conferência local e das regras temporais. A avaliação das premissas e as decisões sobre o modelo cabem aos integrantes.
 
 ---
 
