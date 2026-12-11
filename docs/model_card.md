@@ -21,7 +21,7 @@ Apoiar a revisão semanal do plano comercial com previsão do valor vendido por 
 
 1. Recuperar a execução pelo `run_id`, recarregar o pipeline e confrontar a assinatura de entrada e saída, o ambiente e as versões dos dados.
 2. Conferir resultados de validação, teste e OOT, as limitações e a decisão de acordo com o contrato ratificado. [Preparação da avaliação](relatorio_experimentos.md)
-3. Vincular parecer e decisão à versão numérica e ao digest do manifesto de linhagem. Aliases podem mudar. Conservar a versão resolvida em cada registro de previsão.
+3. Concluir a avaliação antes do registro. Vincular parecer e decisão à versão numérica e ao digest do manifesto de linhagem. Aliases podem mudar. Conservar a versão resolvida em cada registro de previsão.
 4. Após decisão favorável e dentro da sequência de horários, consultar as permissões reais antes de alterar o alias. Confirmar qual versão o catálogo devolve após a alteração.
 
 O controle local testa coerência dos registros fornecidos. A identidade dos responsáveis, o conteúdo das evidências e o estado do Unity Catalog são conferidos separadamente. Houve apoio do OpenAI Codex na implementação, documentação, testes e revisão.

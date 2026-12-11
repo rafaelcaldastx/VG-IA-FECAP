@@ -182,6 +182,17 @@ class GovernancaModeloTest(unittest.TestCase):
             "cronologia", decisao=replace(self.decisao, decidida_em=self.hora(4).replace(tzinfo=offset))
         )
 
+    def test_registro_exige_avaliacao_anterior_mesmo_com_digest_reemitido(self):
+        for horario in (self.hora(0), self.manifesto.avaliado_em):
+            with self.subTest(horario=horario):
+                modelo = replace(self.manifesto, registrado_em=horario)
+                digest = modelo.digest()
+                self.confirmar_bloqueio(
+                    "cronologia", manifesto=modelo,
+                    parecer=replace(self.parecer, manifesto_sha256=digest),
+                    decisao=replace(self.decisao, manifesto_sha256=digest),
+                )
+
     def test_horarios_sem_fuso_bloqueiam_em_cada_referencia(self):
         sem_fuso = self.inicio.replace(tzinfo=None)
         for campo in ("avaliado_em", "registrado_em"):

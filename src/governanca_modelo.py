@@ -223,9 +223,12 @@ def verificar_promocao(
         instante_publicacao = _utc(publicacao_em, "publicação")
         instante_emissao = _utc(emissao_em, "emissão")
         instante_alvo = _utc(inicio_alvo, "início do alvo")
-        if not max(
-            _utc(manifesto.avaliado_em, "avaliação"), _utc(manifesto.registrado_em, "registro")
-        ) < instante_parecer < instante_decisao < instante_publicacao < instante_emissao < instante_alvo:
+        instante_avaliacao = _utc(manifesto.avaliado_em, "avaliação")
+        instante_registro = _utc(manifesto.registrado_em, "registro")
+        if not (
+            instante_avaliacao < instante_registro < instante_parecer < instante_decisao
+            < instante_publicacao < instante_emissao < instante_alvo
+        ):
             raise ValueError("A cronologia de registro, avaliação e promoção é inválida.")
     except ValueError as erro:
         return ResultadoPolitica(False, (str(erro),))
