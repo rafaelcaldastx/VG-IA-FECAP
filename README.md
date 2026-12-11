@@ -39,7 +39,7 @@ No varejo, repetir a venda da última semana pode deixar o plano desatualizado q
 
 Propomos que o responsável pelo planejamento comercial examine primeiro as maiores diferenças absolutas entre a previsão e a referência sazonal. Com os gestores das lojas, ele confere os eventos conhecidos e decide se mantém ou revê o plano. O valor esperado é concentrar a revisão nas datas que mais precisam de atenção. A redução do erro absoluto total frente à referência mede a qualidade da informação para o planejamento. O efeito sobre a operação precisaria de avaliação em uso.
 
-O alvo da regressão supervisionada é `Sales`, o valor vendido por loja e dia. A grade externa identificada tem **48 dias**, ainda sujeitos à conferência dos dados. O estudo não estima vendas por SKU, quantidades de estoque, margem ou lucro, nem determina escalas automaticamente.
+O alvo da regressão supervisionada é `Sales`, o valor vendido por loja e dia. A [ficha dos dados](docs/ficha_target_dataset.md) confirma **856 lojas por 48 dias** na grade externa. De 04/12/2014 a 20/01/2015 há registros para apenas 87,73% desse painel. Essa janela histórica fica abaixo dos 95% exigidos para avaliar uma decisão. O estudo não estima vendas por SKU, quantidades de estoque, margem ou lucro, nem determina escalas automaticamente.
 
 O [AI Business Model Canvas](docs/ai_business_canvas.md) apresenta a proposta de valor e o piloto. O [canvas do produto de IA](docs/canvas_produto_ia.md) detalha a decisão, os riscos e o contrato de avaliação. Bruno Pimentel ratificou integralmente a versão 1.0 do contrato de decisão em 11/12/2026. A RMSPE orientará a seleção entre candidatos elegíveis.
 
@@ -55,6 +55,9 @@ Se a cópia faltar ou não puder ser usada, o grupo suspenderá a operação afe
 
 ```text
 VG-IA-FECAP/
+├── config/rossmann_v1.json     # Tamanhos e hashes dos quatro CSVs
+├── src/                        # Validação local de estrutura, chaves e calendário
+├── tests/                      # Testes com casos fictícios
 ├── notebooks/                  # Notebooks e pipeline no Databricks
 ├── docs/                       # Documentação de negócio, dados e governança
 │   ├── ai_business_canvas.md   # AI Business Model Canvas
@@ -79,8 +82,8 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 
 | Etapa                           | Aula   | Entregável                                                                                                                                                   | Evidência / Versão                                                 |
 | ------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). Origem e hash da cópia pendentes. |
-| **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | `docs/ficha_target_dataset.md` / Delta `VERSION AS OF [PREENCHER]` |
+| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). [Hashes verificados](config/rossmann_v1.json). Origem e termos pendentes. |
+| **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | [Ficha parcial e diagnóstico de cobertura](docs/ficha_target_dataset.md). Maturação, ABT, cortes e Delta pendentes. |
 | **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | `docs/dicionario_features.md` / Commit `[PREENCHER]`               |
 | **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | `docs/relatorio_experimentos.md` / MLflow Run `[PREENCHER]`        |
 | **5. Registro e Aprovação**     | Aula 5 | Registro no **Unity Catalog** (`@champion` e `@challenger`), tags de linhagem, aprovação independente e **Model Card**                                       | `docs/model_card.md` / Versão `[PREENCHER]`                        |
@@ -90,11 +93,25 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 
 ---
 
-## 4. Como consultar esta etapa
+<a id="reproducao-dados"></a>
+
+## 4. Como reproduzir a conferência local
 
 A ficha e os canvas são documentos de leitura. Não é necessário abrir a base para analisar a proposta. A reprodução dos experimentos dependerá da validação da fonte, do registro das versões e das instruções de execução no Databricks Free Edition. Não há resultados de treinamento ou modelo aprovado nesta etapa.
 
-O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação dos canvas e na verificação das fórmulas. A avaliação das premissas e as decisões sobre o modelo cabem aos integrantes.
+Na raiz do repositório, use CPython 3.12 e a biblioteca padrão. Crie o ambiente apenas se ele ainda não existir. Os testes usam exemplos fictícios e funcionam sem os CSVs.
+
+| Operação | Linux | Windows |
+|---|---|---|
+| Criar ambiente | `python3.12 -m venv .venv` | `py -3.12 -m venv .venv` |
+| Testar | `.venv/bin/python -X utf8 -m unittest discover -s tests -v` | `.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v` |
+| Conferir uma cópia autorizada | `.venv/bin/python -X utf8 -m src.validar_rossmann` | `.venv\Scripts\python.exe -X utf8 -m src.validar_rossmann` |
+
+O último comando lê os quatro arquivos de `dataset/rossmann-store-sales/` sem baixar dados. Para outra subpasta de `dataset/`, acrescente `--pasta nome_da_subpasta`. Mantenha o relatório JSON em área privada. O código de saída 0 confirma a versão e as verificações estruturais. Revise as exceções de cobertura e disponibilidade na ficha. O código 1 indica falha de leitura ou validação. Investigue a causa antes de prosseguir.
+
+A execução desta conferência foi verificada em Omarchy Linux com CPython 3.12.16. Os comandos para Windows ainda precisam de teste nesta versão. A recuperação no Databricks permanece pendente.
+
+O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação dos canvas, na verificação das fórmulas e na implementação, documentação e revisão dos testes e da conferência local. A avaliação das premissas e as decisões sobre o modelo cabem aos integrantes.
 
 ---
 
