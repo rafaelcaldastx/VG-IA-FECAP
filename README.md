@@ -4,13 +4,19 @@
 
 - **Repositório:** [https://github.com/rafaelcaldastx/VG-IA-FECAP](https://github.com/rafaelcaldastx/VG-IA-FECAP)
 - **Professor:** Lucas Freitas
-- **Plataforma:** Databricks Free Edition / Google Colab (Python & SQL)
-- **Case escolhido:** `[PREENCHER: Case A (Loja Aurora - Prevenção a Fraude) | Case B (Loja Aurora - Previsão de Vendas) | Case próprio]`
+- **Plataforma:** Databricks Free Edition (Python e SQL)
+- **Case escolhido:** Rossmann Store Sales, previsão do valor diário de vendas por loja.
 
----
+## Ficha do grupo
 
-## Integrantes do Grupo
+| Campo | Identificação |
+|---|---|
+| Nome de trabalho do grupo | VG-IA-FECAP |
+| Empresa e setor | Rossmann, varejo. Estudo acadêmico sem vínculo operacional declarado com a empresa. |
+| Turma e data da ficha | Módulo 8, 11/12/2026 |
+| Problema de negócio | A cada semana, para quais lojas e datas o planejamento comercial deve rever o plano de vendas e a organização da equipe local? |
 
+### Integrantes do grupo
 
 | Nome                                   | Papel no Projeto (ex.: Desenvolvimento, Validação/Aprovação, Negócio) | GitHub            |
 | -------------------------------------- | --------------------------------------------------------------------- | ----------------- |
@@ -21,26 +27,35 @@
 | `Esdras Mendes (RA 22023038)`          | `Desenvolvedor`                                                       | `[-]`             |
 
 
-> **Regra de governança (segregação de funções):** quem desenvolve o modelo não pode ser a mesma pessoa que aprova a promoção para produção.
+**Governança.** Bruno Pimentel responde pelo objetivo e pela ratificação dos critérios de decisão. Felipe Ihy, Vinicius Marini Gomes e Esdras Mendes desenvolvem o modelo. Rafael Caldas Teixeira decide sobre eventual promoção após revisão independente. Quem desenvolve não aprova a própria versão.
+
+Há dois pares de RAs repetidos na tabela. Os integrantes devem conferir os registros em privado antes de qualquer correção. A ficha está em texto na capa. Falta confirmar se o professor também exige a fotografia da ficha.
 
 ---
 
-## 1. Visão Geral e Problema de Negócio
+## 1. Visão geral e problema de negócio
 
-- **Dor de mercado:** `[PREENCHER: qual perda financeira, operacional ou de clientes o problema gera hoje]`
-- **Decisão apoiada pelo modelo:** `[PREENCHER: qual decisão muda com o score/previsão do modelo — ex.: aprovar, enviar para revisão manual ou recusar compra no checkout / planejar reposição semanal]`
-- **Público-alvo / Quem usa:** `[PREENCHER: área usuária e patrocinador]`
-- **Métrica de negócio e custo do erro:** `[PREENCHER: métrica principal alinhada ao impacto financeiro, ex.: redução de perda com fraude vs. custo de revisão manual e atrito com bom cliente]`
+No varejo, repetir a venda da última semana pode deixar o plano desatualizado quando mudam o calendário ou as promoções. Rever manualmente todas as lojas e datas pode tomar tempo da equipe e atrasar ajustes. Essas são hipóteses do estudo, sem diagnóstico interno da Rossmann.
+
+Propomos que o responsável pelo planejamento comercial examine primeiro as maiores diferenças absolutas entre a previsão e a referência sazonal. Com os gestores das lojas, ele confere os eventos conhecidos e decide se mantém ou revê o plano. O valor esperado é concentrar a revisão nas datas que mais precisam de atenção. A redução do erro absoluto total frente à referência mede a qualidade da informação para o planejamento. O efeito sobre a operação precisaria de avaliação em uso.
+
+O alvo da regressão supervisionada é `Sales`, o valor vendido por loja e dia. A grade externa identificada tem **48 dias**, ainda sujeitos à conferência dos dados. O estudo não estima vendas por SKU, quantidades de estoque, margem ou lucro, nem determina escalas automaticamente.
+
+### Fonte e contingência de acesso
+
+A fonte de referência é a competição [Rossmann Store Sales no Kaggle](https://www.kaggle.com/competitions/rossmann-store-sales). Há uma cópia local de quatro CSVs em `dataset/rossmann-store-sales/`, fora do Git. A procedência da cópia, os termos de uso e a autorização para processamento em nuvem precisam ser verificados antes das respectivas operações.
+
+Se a cópia faltar ou não puder ser usada, o grupo suspenderá a operação afetada e buscará acesso autorizado à mesma fonte. Se o impedimento persistir, Bruno levará a questão ao grupo e ao professor. Esta contingência preserva o tema. Uma eventual exigência de segundo tema ainda precisa de confirmação.
 
 ---
 
-## 2. Estrutura do Repositório
+## 2. Estrutura prevista do repositório
 
 ```text
 VG-IA-FECAP/
-├── notebooks/                  # Notebooks das aulas e pipeline completo (Databricks / Colab)
+├── notebooks/                  # Notebooks e pipeline no Databricks
 ├── docs/                       # Documentação de negócio, dados e governança
-│   ├── ai_business_canvas.md   # Canvas do produto de IA (Aula 1 / Aula 2)
+│   ├── ai_business_canvas.md   # AI Business Model Canvas
 │   ├── ficha_target_dataset.md # Definição da target, janelas, hashes e exclusões por leakage (Aula 2)
 │   ├── dicionario_features.md  # Dicionário de features v1 e justificativa de negócio (Aula 3)
 │   ├── relatorio_experimentos.md # Comparação de execuções (treino x validação x teste x OOT) (Aula 4)
@@ -56,15 +71,15 @@ VG-IA-FECAP/
 
 ## 3. Trilha de Versionamento (Dados, Código e Modelo)
 
-Este repositório consolida os entregáveis construídos ao longo das aulas para responder à pergunta central de governança: **"Qual modelo, treinado com quais dados e qual código, tomou esta decisão?"**
+A trilha abaixo organiza os entregáveis previstos em torno da pergunta de governança **"Qual modelo, treinado com quais dados e qual código, tomou esta decisão?"**
 
 
 | Etapa                           | Aula   | Entregável                                                                                                                                                   | Evidência / Versão                                                 |
 | ------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| **1. Base e Reprodutibilidade** | Aula 1 | Geração/ingestão da base com `seed` fixa e conferência de *hash* + AI Business Model Canvas                                                                  | `seed=42` / `[hash]`                                               |
+| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e definição do produto sobre a base Rossmann | [Ficha](#ficha-do-grupo). Origem e hash da cópia pendentes. |
 | **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | `docs/ficha_target_dataset.md` / Delta `VERSION AS OF [PREENCHER]` |
 | **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | `docs/dicionario_features.md` / Commit `[PREENCHER]`               |
-| **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, tratamento de desbalanceamento (se aplicável) e escolha de *threshold* pelo custo do erro              | `docs/relatorio_experimentos.md` / MLflow Run `[PREENCHER]`        |
+| **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | `docs/relatorio_experimentos.md` / MLflow Run `[PREENCHER]`        |
 | **5. Registro e Aprovação**     | Aula 5 | Registro no **Unity Catalog** (`@champion` e `@challenger`), tags de linhagem, aprovação independente e **Model Card**                                       | `docs/model_card.md` / Versão `[PREENCHER]`                        |
 | **6. Monitoramento e Drift**    | Aula 6 | Detecção de *data/concept drift* (PSI, KS, queda de performance), plano de monitoramento com responsáveis e gatilhos de retreino/rollback                    | `docs/plano_monitoramento.md`                                      |
 | **7. Apresentação Final**       | Aula 7 | Apresentação para banca/comitê não técnico + demonstração no Databricks                                                                                      | `[PREENCHER link]`                                                 |
@@ -72,20 +87,11 @@ Este repositório consolida os entregáveis construídos ao longo das aulas para
 
 ---
 
-## 4. Como Reproduzir o Projeto
+## 4. Como consultar esta etapa
 
-1. **Ambiente:**
-   - Acesse o **Databricks Free Edition** (compute *serverless*) ou **Google Colab**.
-   - Caso utilize ambiente local/Colab, instale as dependências com versões fixadas:
-     ```bash
-     pip install -r requirements.txt
-     ```
-2. **Dados:**
-   - Execute o notebook de geração/ingestão da base utilizando a semente oficial (`seed=42`) e valide os *hashes* das tabelas na Ficha do Dataset (`docs/ficha_target_dataset.md`).
-   - Utilize as tabelas Delta versionadas no Unity Catalog (`workspace.<schema>.<tabela>`).
-3. **Treinamento e Registro:**
-   - Execute os notebooks em `notebooks/` na ordem numérica das aulas.
-   - Os experimentos são registrados no **MLflow** e o modelo oficial é carregado via *alias* (`@champion`) no **Unity Catalog**.
+A ficha e os canvas são documentos de leitura. Não é necessário abrir a base para analisar a proposta. A reprodução dos experimentos dependerá da validação da fonte, do registro das versões e das instruções de execução no Databricks Free Edition. Não há resultados de treinamento ou modelo aprovado nesta etapa.
+
+O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação dos canvas e na verificação das fórmulas. A avaliação das premissas e as decisões sobre o modelo cabem aos integrantes.
 
 ---
 
@@ -94,7 +100,7 @@ Este repositório consolida os entregáveis construídos ao longo das aulas para
 - **Modelo no Unity Catalog:** `[PREENCHER: workspace.<schema>.<modelo>]`
 - **Versão campeã (`@champion`):** `[PREENCHER: v1 / v2 / v3]`
 - **Desenvolvedor:** `[PREENCHER]` | **Aprovador independente:** `[PREENCHER]`
-- **Métricas (Validação / Teste / OOT):** `[PREENCHER: ex.: AUC, Recall, WMAPE, Custo em R$]`
+- **Métricas (Validação / Teste / OOT):** `[PREENCHER: RMSPE, MAE, RMSE, WMAPE, viés e perda ponderada]`
 
 ### Plano de Monitoramento (Semáforo)
 
