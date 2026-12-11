@@ -20,8 +20,8 @@
 
 | Nome                                   | Papel no Projeto (ex.: Desenvolvimento, Validação/Aprovação, Negócio) | GitHub            |
 | -------------------------------------- | --------------------------------------------------------------------- | ----------------- |
-| `Rafael Caldas Teixeira (RA 22023038)` | `Aprovador`                                                           | `@rafaelcaldastx` |
-| `Bruno Pimentel (RA 26035023)`         | `Dono do Modelo`                                                      | `@E3ND`           |
+| `Rafael Caldas Teixeira (RA 20079092)` | `Aprovador`                                                           | `@rafaelcaldastx` |
+| `Bruno Pimentel (RA 26035033)`         | `Dono do Modelo`                                                      | `@E3ND`           |
 | `Felipe Ihy (RA 26035023)`             | `Desenvolvedor`                                                       | `@ihytado2ki`     |
 | `Vinicius Marini Gomes (RA 13020784)`  | `Desenvolvedor`                                                       | `[-]`             |
 | `Esdras Mendes (RA 22023038)`          | `Desenvolvedor`                                                       | `[-]`             |
@@ -29,7 +29,7 @@
 
 **Governança.** Bruno Pimentel responde pelo objetivo e pela ratificação dos critérios de decisão. Felipe Ihy, Vinicius Marini Gomes e Esdras Mendes desenvolvem o modelo. Rafael Caldas Teixeira decide sobre eventual promoção após revisão independente. Quem desenvolve não aprova a própria versão.
 
-Há dois pares de RAs repetidos na tabela. Os integrantes devem conferir os registros em privado antes de qualquer correção. A ficha está em texto na capa. Falta confirmar se o professor também exige a fotografia da ficha.
+A ficha está em texto na capa. Falta confirmar se o professor também exige a fotografia da ficha.
 
 ---
 
