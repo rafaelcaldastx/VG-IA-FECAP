@@ -45,7 +45,7 @@ O [AI Business Model Canvas](docs/ai_business_canvas.md) apresenta a proposta de
 
 ### Fonte e contingência de acesso
 
-A fonte de referência é a competição [Rossmann Store Sales no Kaggle](https://www.kaggle.com/competitions/rossmann-store-sales). Há uma cópia local de quatro CSVs em `dataset/rossmann-store-sales/`, fora do Git. A procedência da cópia, os termos de uso e a autorização para processamento em nuvem precisam ser verificados antes das respectivas operações.
+Bruno confirmou a [página de dados da competição Rossmann Store Sales no Kaggle](https://www.kaggle.com/competitions/rossmann-store-sales/data) como origem dos quatro CSVs locais em `dataset/rossmann-store-sales/`. Os arquivos ficam fora do Git. Registrar os termos de uso e a autorização para processamento em nuvem antes das respectivas operações.
 
 Se a cópia faltar ou não puder ser usada, o grupo suspenderá a operação afetada e buscará acesso autorizado à mesma fonte. Se o impedimento persistir, Bruno levará a questão ao grupo e ao professor. Esta contingência preserva o tema. Uma eventual exigência de segundo tema ainda precisa de confirmação.
 
@@ -86,7 +86,7 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 
 | Etapa                           | Aula   | Entregável                                                                                                                                                   | Evidência / Versão                                                 |
 | ------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). [Hashes verificados](config/rossmann_v1.json). [Diagnóstico de ambiente](evidence/ambiente.md). Origem e termos pendentes. |
+| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). [Hashes verificados](config/rossmann_v1.json). [Diagnóstico de ambiente](evidence/ambiente.md). Origem declarada. Termos de uso a documentar. |
 | **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | [Ficha parcial e diagnóstico de cobertura](docs/ficha_target_dataset.md). [Consulta e calendário candidato](docs/abt_rossmann.md). Maturação, cortes finais e materialização Delta pendentes. |
 | **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | [Dicionário](docs/dicionario_features.md) e [pipeline](src/pipeline_rossmann.py). Ajuste no treino real pendente.               |
 | **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | [Preparação da avaliação](docs/relatorio_experimentos.md). Runs MLflow pendentes.        |

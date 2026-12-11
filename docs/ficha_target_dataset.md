@@ -14,9 +14,9 @@ A unidade é o valor monetário informado pela base. O registro descreve vendas 
 
 ## Origem e limites de uso
 
-A competição [Rossmann Store Sales](https://www.kaggle.com/competitions/rossmann-store-sales) é a referência do estudo. Segundo Bruno Pimentel, Felipe Ihy obteve os arquivos em 10/12. O ano de 2026 é uma inferência pelo contexto e precisa de confirmação. A origem exata da cópia permanece desconhecida. Não há pacote original identificado para conferir.
+Bruno Pimentel confirmou em 11/12/2026 que a cópia de quatro CSVs veio da [página de dados da competição Rossmann Store Sales no Kaggle](https://www.kaggle.com/competitions/rossmann-store-sales/data). Segundo seu relato, Felipe Ihy obteve os arquivos em 10/12. O ano da obtenção foi inferido pelo contexto. Os hashes abaixo identificam os CSVs locais. O pacote original segue sem identificação.
 
-Bruno deve confirmar com Felipe o endereço ou registro de obtenção e as [regras aplicáveis](https://www.kaggle.com/competitions/rossmann-store-sales/rules). Documentar separadamente uso acadêmico, compartilhamento, retenção, processamento em nuvem e eventual redistribuição. A inspeção local de integridade não atesta esses direitos. Até a confirmação das permissões correspondentes, manter os arquivos fora do Git e suspender ingestão, transferência e uso em experimentos.
+Documentar as [regras aplicáveis](https://www.kaggle.com/competitions/rossmann-store-sales/rules) para uso acadêmico, processamento em nuvem, compartilhamento, retenção e eventual redistribuição. Até registrar as permissões correspondentes, manter os arquivos fora do Git e suspender as operações afetadas.
 
 ## Manifesto local
 
@@ -86,7 +86,7 @@ Para prever o dia de horizonte `h`, uma venda de `k` dias antes só pode entrar 
 
 O [roteiro local](../README.md#reproducao-dados) identifica o ambiente e os comandos. Em 11/12/2026, o código [e093665](https://github.com/rafaelcaldastx/VG-IA-FECAP/tree/e0936657ae217055ed9e806c45acecd849ad98d6) passou em 24 testes isolados no Omarchy Linux com CPython 3.12.16. Duas execuções locais produziram o mesmo relatório agregado. Nenhum teste de desempenho foi feito.
 
-**Delta e recuperação permanecem pendentes.** Após confirmar direitos, autorização da operação e acesso ao Databricks, a equipe deverá executar o ensaio em área restrita.
+**Recuperação Delta informada pelo responsável.** Bruno relatou que realizou o ensaio e aceitou o resultado provisoriamente. Faltam referências de execução, comandos, nomes de tabelas, versões e resultados reconciliados. Usar os passos abaixo para documentar as provas e repetir apenas as verificações sem registro, conforme os usos autorizados.
 
 1. Registrar a versão inicial de cada tabela bruta, esquema, execução, horário com fuso, permissões e vínculo com os hashes dos CSVs.
 2. Em cópia isolada, testar a rejeição de um registro inválido e criar uma alteração controlada. Consultar `DESCRIBE HISTORY` e reler a versão anterior com `VERSION AS OF`, registrando as versões efetivas e o SQL executado.
