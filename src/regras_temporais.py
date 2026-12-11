@@ -38,7 +38,7 @@ def _dias_nao_negativos(**valores: int) -> None:
 
 
 def _com_fuso(instante: datetime) -> None:
-    if instante.utcoffset() is None:
+    if not isinstance(instante, datetime) or instante.utcoffset() is None:
         raise ValueError("Informe a data e hora com fuso.")
 
 
@@ -70,7 +70,7 @@ def _valor(versoes: Sequence[Venda], limite_dia: date, limite_hora: datetime | N
         raise ValueError("Defina o horário de decisão com fuso para avaliar versões publicadas.")
     candidatas = [
         v for v in versoes
-        if v.disponivel_em.astimezone(limite_hora.tzinfo).date() <= limite_dia
+        if v.data <= v.disponivel_em.astimezone(limite_hora.tzinfo).date() <= limite_dia
         and v.disponivel_em.astimezone(timezone.utc) <= limite_hora.astimezone(timezone.utc)
     ]
     if not candidatas:
@@ -97,8 +97,9 @@ def construir_entradas(
     por_chave = _indexar(vendas)
     saida = []
     for origem in emissao:
-        decisao = decisoes[origem] if decisoes is not None else None
-        if decisao is not None:
+        decisao = None
+        if decisoes is not None:
+            decisao = decisoes[origem]
             _com_fuso(decisao)
             if decisao.date() != origem:
                 raise ValueError("O dia civil da decisão deve corresponder à origem.")

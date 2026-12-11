@@ -102,6 +102,23 @@ class RegrasDeEntrada(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cada origem"):
             construir_entradas([1], [ORIGEM], [], atraso=0, decisoes={})
 
+    def test_horario_explicito_nulo_ou_invalido_interrompe_em_vez_de_usar_hipotese(self):
+        venda = Venda(1, ORIGEM, 7)
+        for horario in (None, "2024-02-28T09:00:00-03:00"):
+            with self.subTest(horario=horario):
+                with self.assertRaisesRegex(ValueError, "data e hora com fuso"):
+                    construir_entradas([1], [ORIGEM], [venda], atraso=0, decisoes={ORIGEM: horario})
+
+    def test_publicacao_nao_pode_anteceder_a_venda_no_fuso_da_decisao(self):
+        fuso = timezone(timedelta(hours=-3))
+        decisao = datetime(2024, 2, 28, 9, tzinfo=fuso)
+        publicacao = datetime(2024, 2, 28, 2, tzinfo=timezone.utc)
+        anterior = Venda(1, ORIGEM, 7, publicacao)
+        valida = replace(anterior, valor=12, disponivel_em=publicacao + timedelta(hours=1))
+        parametros = {"atraso": 0, "decisoes": {ORIGEM: decisao}}
+        self.assertIsNone(construir_entradas([1], [ORIGEM], [anterior], **parametros)[41].venda_lag_42)
+        self.assertEqual(construir_entradas([1], [ORIGEM], [anterior, valida], **parametros)[41].venda_lag_42, 12)
+
     def test_recusa_duas_versoes_no_mesmo_instante_em_fusos_distintos(self):
         instante = datetime(2024, 2, 28, 9, tzinfo=timezone.utc)
         venda = Venda(1, ORIGEM - DIA, 12, instante)
