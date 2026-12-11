@@ -35,3 +35,10 @@ A suíte exercita metadados fictícios para conferir o vínculo entre versão re
 ```text
 python -X utf8 -m unittest discover -s tests -p test_governanca_modelo.py -v
 ```
+
+
+## Registro de execução real (Onda 3)
+
+- **Candidato:** `hist_gradient_boosting_v1` (`run_id`: `00fc99cb53ce4122b9247dd02411bc13`)
+- **Métricas observadas:** Validação `RMSPE = 0.147787` | Teste `RMSPE = 0.148976` | OOT `RMSPE = 0.130333`
+- **Limitação observada no Unity Catalog (Free Edition Serverless):** a tentativa de `mlflow.register_model` para `workspace.rossmann.rossmann_sales_model` retornou `S3UploadFailedError: AccessDenied (s3:PutObject)` no armazenamento gerenciado do UC. O artefato e as métricas permanecem registrados no MLflow do experimento `940804641106761`. A promoção e o registro definitivo aguardam decisão humana de Rafael e/ou contorno de permissão no workspace.
