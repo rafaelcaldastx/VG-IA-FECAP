@@ -4,7 +4,7 @@ A base analítica (ABT) tem uma entrada por loja, origem e data-alvo, com 48 hor
 
 ## Calendário candidato
 
-O diagnóstico consultou apenas as chaves `Store` e `Date` da versão local identificada pelos hashes. As origens estão espaçadas em semanas e alinhadas à origem externa de 31/07/2015. A busca preserva as duas janelas operacionais após OOT e recua quando alguma janela fica abaixo de 95% de presença de chaves. Cada transição deixa pelo menos um dia civil inteiro livre para um atraso hipotético de até dois dias.
+O diagnóstico consultou apenas as chaves `Store` e `Date` da versão local identificada pelos hashes. As origens estão espaçadas em semanas e alinhadas à origem externa de 31/07/2015. A busca preserva as duas janelas operacionais após OOT e recua quando alguma janela fica abaixo de 95% de presença de chaves. Cada transição deixa pelo menos um dia civil inteiro livre entre a maturidade hipotética e o início do dia de emissão, inclusive com atraso de dois dias.
 
 | Uso | Datas-alvo inclusivas | Chaves históricas presentes / esperadas |
 |---|---|---:|
@@ -15,7 +15,7 @@ O diagnóstico consultou apenas as chaves `Store` e `Date` da versão local iden
 | Comparação posterior reservada | 06/06 a 23/07/2015 | 41.088 / 41.088 |
 | Grade externa | 01/08 a 17/09/2015 | Sem vendas observadas na grade |
 
-A janela de teste tem 95,62% de presença, apenas 254 chaves acima do mínimo inteiro de 39.034. Se mais de 254 das vendas presentes estiverem inválidas ou imaturas, ela fica abaixo do piso. Com folga calculada para atraso de dois dias, o treino candidato tem 50 origens semanais entre 22/02/2013 e 31/01/2014, com último alvo em 20/03/2014. Há 2.054.400 combinações de loja, origem e data-alvo presentes, incluindo alvos que se repetem entre origens de treino. Atraso zero permitiria 51 origens e 2.095.488 combinações.
+A janela de teste tem 95,62% de presença, apenas 254 chaves acima do mínimo inteiro de 39.034. Se mais de 254 das vendas presentes estiverem inválidas ou imaturas, ela fica abaixo do piso. Com folga calculada para atraso de dois dias, o treino candidato tem 50 origens semanais entre 22/02/2013 e 31/01/2014, com último alvo em 20/03/2014. Há 2.054.400 combinações de loja, origem e data-alvo presentes, incluindo alvos que se repetem entre origens de treino. A mesma última origem também vale para atrasos zero e um, pois a próxima origem semanal deixaria folga insuficiente antes da emissão.
 
 No OOT candidato, o lag de 49 dias tem 40.188 chaves potencialmente utilizáveis para atrasos de zero ou um dia, sem recuo adicional. Com atraso de dois dias, o número cai para 39.332. O cálculo separa chave histórica ausente de indisponibilidade pela fronteira temporal. A maturidade real, a duração da avaliação e o tempo de aprovação ainda precisam ser comprovados. Os cortes continuam candidatos.
 

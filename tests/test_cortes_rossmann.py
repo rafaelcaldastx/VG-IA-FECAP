@@ -19,7 +19,7 @@ class CortesRossmannTest(unittest.TestCase):
         self.assertEqual([j.presentes for j in janelas], [96, 96, 95])
         self.assertTrue(all(j.esperadas == 96 for j in janelas))
         for anterior, proxima in zip(janelas, janelas[1:]):
-            self.assertGreaterEqual((proxima.inicio - anterior.fim).days, 4)
+            self.assertGreaterEqual((proxima.origem - anterior.fim).days, 4)
 
     def test_sem_calendario_viavel_falha_sem_encurtar_horizonte(self):
         origem = date(2024, 3, 1)
@@ -39,6 +39,7 @@ class CortesRossmannTest(unittest.TestCase):
         primeira = origem - 110 * DIA
         treino = origens_treino(primeira, origem, atraso=2)
         self.assertEqual(treino[-1], origem - 56 * DIA)
+        self.assertEqual(origens_treino(primeira, origem, atraso=0)[-1], origem - 56 * DIA)
         self.assertTrue(all(d.weekday() == origem.weekday() for d in treino))
 
 

@@ -53,7 +53,7 @@ def propor_janelas(
     """Escolhe as últimas janelas semanais viáveis usando só presença de chaves.
 
     A âncora semanal é a origem da grade externa. Um dia civil inteiro fica
-    livre depois da data de maturidade hipotética da janela anterior.
+    livre entre a maturidade hipotética da janela anterior e a emissão.
     """
     if not lojas or not lojas <= chaves.keys() or not nomes or len(nomes) != len(set(nomes)):
         raise ValueError("Informe lojas históricas e janelas com nomes distintos.")
@@ -63,7 +63,7 @@ def propor_janelas(
     seguinte = origem_externa
     resultado = []
     for nome in reversed(nomes):
-        ultima = seguinte - (HORIZONTE + atraso_maximo + 1) * DIA
+        ultima = seguinte - (HORIZONTE + atraso_maximo + 2) * DIA
         ultima -= ((ultima - origem_externa).days % SEMANA.days) * DIA
         for data in _origens_anteriores(ultima, primeira_origem):
             presentes = sum(dia in chaves[loja] for dia in _datas_alvo(data) for loja in lojas)
@@ -107,7 +107,7 @@ def origens_treino(
         raise ValueError("O atraso deve ser um inteiro não negativo.")
     return tuple(reversed([
         d for d in _origens_anteriores(origem_validacao - SEMANA, primeira)
-        if d + (HORIZONTE + atraso + 1) * DIA <= origem_validacao
+        if d + (HORIZONTE + atraso + 2) * DIA <= origem_validacao
     ]))
 
 
@@ -180,7 +180,7 @@ def diagnosticar_copia(pasta: Path, referencia: dict) -> dict:
     datas_anterior = [treino[-1]["ultima_data_alvo"], *[j["fim"] for j in saida[:-1]]]
     for janela, anterior in zip(saida, datas_anterior, strict=True):
         janela["dias_livres_apos_maturidade_hipotetica"] = (
-            (date.fromisoformat(janela["inicio"]) - date.fromisoformat(anterior)).days
+            (date.fromisoformat(janela["origem"]) - date.fromisoformat(anterior)).days
             - max(ATRASOS) - 1 if anterior else None
         )
 
