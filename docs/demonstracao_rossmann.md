@@ -40,3 +40,11 @@ python -X utf8 -m unittest discover -s tests -p test_monitorar_qualidade.py -v
 Na apresentação, identifique esta rota como uma demonstração de controles locais com exemplos fictícios. Registre commit, sistema, versão de Python, resultados e tempo medido caso essa rota seja utilizada no ensaio.
 
 Houve apoio do OpenAI Codex na preparação e verificação deste guia.
+
+
+## Roteiro atualizado no workspace
+
+- **Pasta no Databricks:** `/Users/rafa.xp@gmail.com/VG-IA-FECAP/`
+  - `00_ambiente.py` e `01_abt_rossmann.py` (diagnóstico e ABT)
+  - `02_experimentos_mlflow.py` (experimento `940804641106761`, runs `baa60ee984bf4a2dbac21d00930893a4`, `a36f35a9b947412c836a2ad6afc30c2a`, `00fc99cb53ce4122b9247dd02411bc13`)
+  - `03_lote_e_monitoramento.py` (job `411602104383029`, tabelas `predicoes_lote_oot` e `monitoramento_drift_oot`)

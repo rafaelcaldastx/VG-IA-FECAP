@@ -94,3 +94,14 @@ O [roteiro local](../README.md#reproducao-dados) identifica o ambiente e os coma
 4. Definir retenção e comprovar a releitura de uma cópia independente autorizada. A consulta histórica por si só não comprova recuperação de longo prazo.
 
 *Referências acadêmicas do professor Lucas Freitas, FECAP. Avaliação Final, slides 3–4. Aula 2, slides 18–24, 36, 42–44 e 50–51. Guia do Laboratório da Aula 2, seções 2 e 4.*
+
+
+## Ingestão e Time Travel no Databricks (Ondas 1 e 2)
+
+- **Workspace:** `https://dbc-d5d9bc41-91bd.cloud.databricks.com`
+- **Volume de origem:** `/Volumes/workspace/rossmann/raw/` (`train.csv`, `store.csv`, `test.csv`, `sample_submission.csv`)
+- **Tabelas Delta no Unity Catalog (`workspace.rossmann`):**
+  - `train` (`VERSION AS OF 0`): `1.017.209` linhas (`2013-01-01` a `2015-07-31`, `1.115` lojas)
+  - `store` (`VERSION AS OF 0`): `1.115` linhas
+  - `test` (`VERSION AS OF 0`): `41.088` linhas (`2015-08-01` a `2015-09-17`, `856` lojas)
+  - `sample_submission` (`VERSION AS OF 0`): `41.088` linhas

@@ -68,3 +68,10 @@ Roteiro preliminar para o comitê da Entrega 1 de Versionamento e Governança de
 4. Que evidência sustentaria um ganho para o negócio além da redução do erro preditivo?
 
 Houve apoio do OpenAI Codex na preparação do roteiro e na implementação, documentação e verificação dos componentes demonstrados.
+
+
+## Resultados reais consolidados para a banca
+
+- **Dados e ABT:** `1.017.209` registros históricos em `workspace.rossmann.train` (versão `0`) divididos cronologicamente em treino (`857.764`), validação (`53.520`), teste (`53.520`) e OOT (`52.405`), sem uso de `Customers`.
+- **Experimentos (MLflow `940804641106761`):** `hist_gradient_boosting_v1` (`00fc99cb53ce4122b9247dd02411bc13`) alcançou `RMSPE = 0.147787` na validação, `0.148976` no teste e `0.130333` em OOT (`MAE = 649.66`), frente a `0.467965` / `0.449921` / `0.397002` do baseline sazonal (`sales_lag_7d`).
+- **Lote, rollback e monitoramento (Job `411602104383029`):** `45.852` previsões gravadas em `workspace.rossmann.predicoes_lote_oot`, paridade de retorno `A -> B -> A` com diferença máxima `0.0` e todas as variáveis monitoradas em `monitoramento_drift_oot` com `PSI < 0.10`.

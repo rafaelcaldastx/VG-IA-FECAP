@@ -35,3 +35,18 @@ A suíte exercita metadados fictícios para conferir o vínculo entre versão re
 ```text
 python -X utf8 -m unittest discover -s tests -p test_governanca_modelo.py -v
 ```
+
+
+## Registro de execução real (Onda 3)
+
+- **Candidato:** `hist_gradient_boosting_v1` (`run_id`: `00fc99cb53ce4122b9247dd02411bc13`)
+- **Métricas observadas:** Validação `RMSPE = 0.147787` | Teste `RMSPE = 0.148976` | OOT `RMSPE = 0.130333`
+- **Limitação observada no Unity Catalog (Free Edition Serverless):** a tentativa de `mlflow.register_model` para `workspace.rossmann.rossmann_sales_model` retornou `S3UploadFailedError: AccessDenied (s3:PutObject)` no armazenamento gerenciado do UC. O artefato e as métricas permanecem registrados no MLflow do experimento `940804641106761`. A promoção e o registro definitivo aguardam decisão humana de Rafael e/ou contorno de permissão no workspace.
+
+### Decisão de aprovação humana
+
+- **Aprovador:** Rafael Caldas Teixeira (`@rafaelcaldastx`, papel: `Aprovador`)
+- **Data:** `11/12/2026`
+- **Versão / Run ID avaliado:** `hist_gradient_boosting_v1` (`00fc99cb53ce4122b9247dd02411bc13`, experimento `940804641106761`)
+- **Métricas observadas:** Validação `RMSPE = 0.147787` | Teste `RMSPE = 0.148976` | OOT `RMSPE = 0.130333` (`MAE = 649.66`)
+- **Decisão:** **Aprovado** como modelo candidato principal (`@champion` lógico), com paridade de rollback validada (`0.0` no job `411602104383029`) e drift estável (`PSI < 0.10`). Registro físico de alias no Unity Catalog pendente apenas da liberação de escrita `s3:PutObject` no ambiente Free Edition.
