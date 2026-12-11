@@ -75,3 +75,9 @@ dist/
 .DS_Store
 Thumbs.db
 /tmp/
+
+# Documentos locais, controles de agentes e materiais da disciplina
+AGENTS.md
+/planning/
+/specs/
+/Versionamento e Governança de Produtos de IA/
