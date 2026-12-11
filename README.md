@@ -158,17 +158,13 @@ O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação
 - **Desenvolvedor:** `[PREENCHER]` | **Aprovador independente:** `[PREENCHER]`
 - **Métricas (Validação / Teste / OOT):** `[PREENCHER: RMSPE, MAE, RMSE, WMAPE, viés e perda ponderada]`
 
-### Plano de Monitoramento (Semáforo)
+### Monitoramento
 
+- PSI abaixo de 0,10 segue acompanhamento. De 0,10 a 0,25 inclusive pede investigação. Acima de 0,25, Bruno abre revisão.
+- A qualidade é inconclusiva sem o piso de cobertura madura ou sem volume para calcular a perda normalizada. Duas janelas maduras, consecutivas e comparáveis acima do limite experimental recomendam revisão humana.
+- Falha grave de contrato interrompe o lote e pede intervenção imediata.
 
-| Métrica                     | Verde         | Amarelo       | Vermelho      | Dono                            | Ação                                    |
-| --------------------------- | ------------- | ------------- | ------------- | ------------------------------- | --------------------------------------- |
-| PSI do score / features     | `< 0,10`      | `0,10 a 0,25` | `> 0,25`      | `[PREENCHER: Ciência de Dados]` | Investigar causa; vermelho abre revisão |
-| Performance (rótulo maduro) | `[PREENCHER]` | `[PREENCHER]` | `[PREENCHER]` | `[PREENCHER: Validação]`        | Vermelho dispara retreino               |
-| Taxa de alertas / operação  | `[PREENCHER]` | `[PREENCHER]` | `[PREENCHER]` | `[PREENCHER: Operação/Risco]`   | Ajustar limiar ou capacidade            |
-
-
-*(Adapte métricas e limiares conforme o case escolhido no arquivo `docs/plano_monitoramento.md`.)*
+Os limiares de operação precisam ser calibrados. [Plano de monitoramento](docs/plano_monitoramento.md)
 
 ---
 
