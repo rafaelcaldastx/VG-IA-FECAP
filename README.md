@@ -41,6 +41,8 @@ Propomos que o responsável pelo planejamento comercial examine primeiro as maio
 
 O alvo da regressão supervisionada é `Sales`, o valor vendido por loja e dia. A grade externa identificada tem **48 dias**, ainda sujeitos à conferência dos dados. O estudo não estima vendas por SKU, quantidades de estoque, margem ou lucro, nem determina escalas automaticamente.
 
+O [AI Business Model Canvas](docs/ai_business_canvas.md) apresenta a proposta de valor e o piloto. O [canvas do produto de IA](docs/canvas_produto_ia.md) detalha a decisão, os riscos e o contrato de avaliação. A RMSPE é a candidata a métrica técnica principal. Os pesos e limites aguardam ratificação de Bruno antes da comparação.
+
 ### Fonte e contingência de acesso
 
 A fonte de referência é a competição [Rossmann Store Sales no Kaggle](https://www.kaggle.com/competitions/rossmann-store-sales). Há uma cópia local de quatro CSVs em `dataset/rossmann-store-sales/`, fora do Git. A procedência da cópia, os termos de uso e a autorização para processamento em nuvem precisam ser verificados antes das respectivas operações.
@@ -56,6 +58,7 @@ VG-IA-FECAP/
 ├── notebooks/                  # Notebooks e pipeline no Databricks
 ├── docs/                       # Documentação de negócio, dados e governança
 │   ├── ai_business_canvas.md   # AI Business Model Canvas
+│   ├── canvas_produto_ia.md    # Decisão, métricas, riscos e contingência
 │   ├── ficha_target_dataset.md # Definição da target, janelas, hashes e exclusões por leakage (Aula 2)
 │   ├── dicionario_features.md  # Dicionário de features v1 e justificativa de negócio (Aula 3)
 │   ├── relatorio_experimentos.md # Comparação de execuções (treino x validação x teste x OOT) (Aula 4)
@@ -76,7 +79,7 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 
 | Etapa                           | Aula   | Entregável                                                                                                                                                   | Evidência / Versão                                                 |
 | ------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e definição do produto sobre a base Rossmann | [Ficha](#ficha-do-grupo). Origem e hash da cópia pendentes. |
+| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). Origem e hash da cópia pendentes. |
 | **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | `docs/ficha_target_dataset.md` / Delta `VERSION AS OF [PREENCHER]` |
 | **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | `docs/dicionario_features.md` / Commit `[PREENCHER]`               |
 | **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | `docs/relatorio_experimentos.md` / MLflow Run `[PREENCHER]`        |
