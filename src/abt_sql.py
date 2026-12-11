@@ -1,9 +1,10 @@
 """Entradas da ABT com leitura de versões Delta identificadas."""
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone, tzinfo
 from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -15,6 +16,26 @@ RELACOES = ("abt_lojas", "abt_origens", "abt_horizontes", "abt_vendas")
 MAIOR_DEFASAGEM = max(LAGS)
 EPOCA_UTC = datetime(1970, 1, 1, tzinfo=timezone.utc)
 MICROSSEGUNDO = timedelta(microseconds=1)
+LOJAS_GRADE = 856
+SHA256_CHAVES_GRADE = "8c5ee14a766c7eca7273371b6c9f2af0f3ec451c707c9a4b389c89161321d47d"
+
+
+def _digest_grade(linhas) -> str:
+    """Digere chaves (Id, Store, Date) já ordenadas pelo Id único."""
+    digest = hashlib.sha256()
+    for identificador, loja, dia in linhas:
+        digest.update(f"{identificador},{loja},{dia.isoformat()}\n".encode("ascii"))
+    return digest.hexdigest()
+
+
+def _dia_civil_publicacao(instante_us: int | None, zona: tzinfo) -> date | None:
+    if instante_us is None:
+        return None
+    try:
+        return (EPOCA_UTC + timedelta(microseconds=instante_us)).astimezone(zona).date()
+    except OverflowError:
+        return None
+
 
 
 @dataclass(frozen=True)
@@ -104,7 +125,7 @@ def consultar_abt(
     inteiros = {"byte", "short", "integer", "long"}
     campos_historico = {"Store": inteiros, "Date": {"date"}, "Sales": inteiros}
     if comprovado:
-        campos_historico.update({"PublicadoDia": {"date"}, "PublicadoUs": {"long"}})
+        campos_historico["PublicadoUs"] = {"long"}
     _exigir_tipos(historico, campos_historico)
     if not comprovado and {"PublicadoDia", "PublicadoUs"} & set(historico.columns):
         raise ValueError("O histórico possui colunas de publicação. Informe decisões com horário.")
@@ -118,18 +139,27 @@ def consultar_abt(
     total_lojas = lojas.count()
     assinatura = grade.selectExpr("MIN(`Date`) AS inicio", "MAX(`Date`) AS fim").first()
     if (
-        not total_lojas
+        total_lojas != LOJAS_GRADE
         or (assinatura.fim - assinatura.inicio).days + 1 != HORIZONTE
         or grade.count() != total_lojas * HORIZONTE
     ):
-        raise ValueError("A grade Delta deve ter os mesmos 48 dias para cada loja.")
+        raise ValueError("A grade Delta deve ter 856 lojas com os mesmos 48 dias.")
+    chaves = grade.select("Id", "Store", "Date").orderBy("Id").toLocalIterator()
+    if _digest_grade(chaves) != SHA256_CHAVES_GRADE:
+        raise ValueError("A grade Delta não coincide com as chaves da versão Rossmann conferida.")
 
     colunas = ["Store AS loja", "`Date` AS dia", "Sales AS valor"]
     if comprovado:
-        colunas.extend(["PublicadoDia AS publicado_dia", "PublicadoUs AS publicado_us"])
+        colunas.append("PublicadoUs AS publicado_us")
     else:
         colunas.extend(["CAST(NULL AS DATE) AS publicado_dia", "CAST(NULL AS BIGINT) AS publicado_us"])
     vendas = historico.selectExpr(*colunas)
+    if comprovado:
+        from pyspark.sql import functions as F
+
+        zona = ZoneInfo(zona_civil)
+        dia_civil = F.udf(lambda micros: _dia_civil_publicacao(micros, zona), "date")
+        vendas = vendas.withColumn("publicado_dia", dia_civil(F.col("publicado_us")))
     if _tem_linha(vendas.where("loja IS NULL OR loja < 1 OR dia IS NULL OR valor < 0")):
         raise ValueError("O histórico Delta contém chaves inválidas ou venda negativa.")
     if comprovado and _tem_linha(vendas.where("(publicado_dia IS NULL) <> (publicado_us IS NULL)")):

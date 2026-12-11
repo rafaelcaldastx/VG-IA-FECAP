@@ -37,6 +37,10 @@ O diagnóstico trabalha em memória, com Python 3.12 e biblioteca padrão. A su�
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-A ABT SQL, as partições reais e o pipeline de pré-processamento seguem pendentes. O pipeline deverá aprender categorias, imputações, limites de outliers e escalas somente no treino de cada corte. Aplicar a transformação congelada à validação, teste e período posterior reservado, com teste específico para nulos e categorias inéditas. Os cenários fictícios de atraso de 0, 1 e 2 dias ajudam a testar a lógica. Para escolher os cortes reais, medir disponibilidade e cobertura com a fonte autorizada e reservar folga operacional.
+A consulta SQL e o pipeline de pré-processamento estão disponíveis. As partições reais e a aplicação desses componentes no Databricks seguem pendentes. O pipeline deverá aprender categorias, imputações, limites de outliers e escalas somente no treino de cada corte. Aplicar a transformação congelada à validação, teste e período posterior reservado, com teste específico para nulos e categorias inéditas. Os cenários fictícios de atraso de 0, 1 e 2 dias ajudam a testar a lógica. Para escolher os cortes reais, medir disponibilidade e cobertura com a fonte autorizada e reservar folga operacional.
 
 Houve apoio do OpenAI Codex na implementação dos controles, nos testes e neste dicionário. A decisão sobre variáveis e cortes cabe ao grupo.
+
+## Saída do pré-processamento
+
+A transformação mantém horizonte, dia da semana e mês em ordem fixa. Cada lag tem uma coluna numérica e seu indicador de ausência. O treino define a mediana de imputação e as categorias de loja. Uma coluna de lag inteiramente ausente no treino fica desativada, com valor 0 e indicador de ausência 1, inclusive na inferência. Para uma loja inédita, a categoria `loja_desconhecida` recebe 1. A representação é esparsa, com zero implícito para categorias inativas. Origem, data-alvo e venda-alvo ficam fora das entradas do estimador. O [guia da ABT](abt_rossmann.md) mostra como ajustar, transformar e recarregar o estado.

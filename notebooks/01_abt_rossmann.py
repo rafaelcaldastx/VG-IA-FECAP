@@ -3,8 +3,8 @@
 # MAGIC # Consulta da ABT Rossmann
 # MAGIC Abra o notebook no checkout do projeto. Informe tabelas Delta tipadas, versões e origens documentadas.
 # MAGIC O histórico traz Store, Date e Sales. A grade traz Id, Store e Date.
-# MAGIC Para usar a disponibilidade comprovada, inclua PublicadoDia (DATE no fuso civil informado)
-# MAGIC e PublicadoUs (BIGINT de microssegundos UTC desde 1970) no histórico.
+# MAGIC Para usar a disponibilidade comprovada, inclua PublicadoUs (BIGINT de microssegundos UTC desde 1970)
+# MAGIC no histórico. A consulta deriva o dia da publicação a partir do instante e do fuso civil.
 # MAGIC Cada origem nesse modo recebe uma decisão ISO 8601 com fuso. No modo hipotético, omita decisão.
 # MAGIC A consulta devolve somente entradas, mantém a grade e registra a contagem. A saída não exibe linhas privadas nem grava tabelas.
 

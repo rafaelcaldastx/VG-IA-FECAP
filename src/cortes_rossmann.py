@@ -177,6 +177,13 @@ def diagnosticar_copia(pasta: Path, referencia: dict) -> dict:
             ),
         })
 
+    datas_anterior = [treino[-1]["ultima_data_alvo"], *[j["fim"] for j in saida[:-1]]]
+    for janela, anterior in zip(saida, datas_anterior, strict=True):
+        janela["dias_livres_apos_maturidade_hipotetica"] = (
+            (date.fromisoformat(janela["inicio"]) - date.fromisoformat(anterior)).days
+            - max(ATRASOS) - 1 if anterior else None
+        )
+
     return {
         "escopo": "Calendário por chaves. Sem evidência de maturidade, ABT ou desempenho.",
         "lojas": len(lojas),

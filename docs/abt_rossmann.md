@@ -25,7 +25,7 @@ Para reproduzir com a cópia local identificada, execute na raiz do repositório
 python -X utf8 -m src.cortes_rossmann
 ```
 
-O relatório agregado inclui atrasos de zero a dois dias e recuos de zero e um dia. Mantenha a saída em área privada.
+O relatório agregado inclui atrasos de zero a dois dias, recuos de zero e um dia e folga por transição. Mantenha a saída em área privada.
 
 ## Consulta no Databricks
 
@@ -35,7 +35,7 @@ Abra [01_abt_rossmann.py](../notebooks/01_abt_rossmann.py) com os arquivos do pr
 [{"origem":"2014-03-28","atraso":2,"recuo":0}]
 ```
 
-O exemplo usa a hipótese diária de maturação. Com histórico real de publicação, informe também `zona_civil`, `PublicadoDia`, `PublicadoUs` em microssegundos UTC e `decisao` com fuso em cada origem. Use somente um modo por execução. A consulta imprime a contagem de chaves e deixa o DataFrame `abt` disponível no notebook. As provas locais executam a consulta em SQLite com funções de calendário equivalentes às do Databricks. Registre o resultado, as verificações de disponibilidade e as referências Delta antes de materializar a ABT e suas partições. A execução registrada até aqui é local, com microcasos.
+O exemplo usa a hipótese diária de maturação. Com histórico real de publicação, informe também `zona_civil`, `PublicadoUs` em microssegundos UTC e `decisao` com fuso em cada origem. O dia civil da publicação é derivado do instante e do fuso. Use somente um modo por execução. A grade Delta deve coincidir com o digest canônico das chaves verificadas. A consulta imprime a contagem de chaves e deixa o DataFrame `abt` disponível no notebook. As provas locais executam a consulta em SQLite com funções de calendário equivalentes às do Databricks. Registre o resultado, as verificações de disponibilidade e as referências Delta antes de materializar a ABT e suas partições. Para a futura gravação, use um nome qualificado de destino novo, em um schema autorizado, com `abt.write.format("delta").mode("errorifexists").saveAsTable(destino)`. Após gravar, registre as versões de entrada e saída obtidas no histórico, parâmetros de origem e atraso, cardinalidade, esquema e digest das chaves. A mesma relação entre fonte e destino deve constar para cada partição. A execução registrada até aqui é local, com microcasos.
 
 ## Pipeline
 

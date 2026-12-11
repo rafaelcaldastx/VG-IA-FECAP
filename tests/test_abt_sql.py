@@ -9,7 +9,7 @@ from dataclasses import astuple
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from src.abt_sql import EPOCA_UTC, MICROSSEGUNDO, _delta, carregar_origens
+from src.abt_sql import EPOCA_UTC, MICROSSEGUNDO, _delta, _dia_civil_publicacao, _digest_grade, carregar_origens
 from src.regras_temporais import HORIZONTE, Venda, construir_entradas
 
 SQL = (Path(__file__).resolve().parents[1] / "sql/01_abt_rossmann.sql").read_text(encoding="utf-8")
@@ -71,6 +71,20 @@ def executar_python(lojas, origens, vendas, **opcoes):
 
 
 class ABTSQL(unittest.TestCase):
+    def test_dia_civil_deriva_do_instante_e_da_zona(self):
+        fuso = timezone(timedelta(hours=-3))
+        instante = datetime(2024, 2, 28, 2, 59, 59, 999999, tzinfo=timezone.utc)
+        antes = microssegundos(instante)
+        self.assertEqual(_dia_civil_publicacao(antes, fuso), date(2024, 2, 27))
+        self.assertEqual(_dia_civil_publicacao(antes + 1, fuso), ORIGEM)
+        self.assertIsNone(_dia_civil_publicacao(2**63 - 1, fuso))
+
+    def test_digest_grade_altera_quando_muda_loja_id_ou_data(self):
+        chaves = [(1, 7, ORIGEM), (2, 8, ORIGEM)]
+        digest = _digest_grade(chaves)
+        for substituta in ((3, 8, ORIGEM), (2, 9, ORIGEM), (2, 8, ORIGEM + DIA)):
+            self.assertNotEqual(_digest_grade([chaves[0], substituta]), digest)
+
     def test_join_preserva_grade_e_paridade_com_ausencias_zero_e_ano_bissexto(self):
         vendas = [
             Venda(1, ORIGEM - DIA, 0),
