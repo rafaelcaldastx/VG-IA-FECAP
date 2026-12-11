@@ -92,7 +92,7 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 | **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | [Preparação da avaliação](docs/relatorio_experimentos.md). Runs MLflow pendentes.        |
 | **5. Registro e Aprovação**     | Aula 5 | Registro no **Unity Catalog** (`@champion` e `@challenger`), tags de linhagem, aprovação independente e **Model Card**                                       | [Roteiro do Model Card](docs/model_card.md) e [ensaio de lote e retorno](docs/inferencia_e_retorno.md). Versão registrada e decisão pendentes.                        |
 | **6. Monitoramento e Drift**    | Aula 6 | Detecção de *data/concept drift* (PSI, KS, queda de performance), plano de monitoramento com responsáveis e gatilhos de retreino/rollback                    | [Plano, sinais e resposta](docs/plano_monitoramento.md). Perfil e retreino reais pendentes.                                      |
-| **7. Apresentação Final**       | Aula 7 | Apresentação para banca/comitê não técnico + demonstração no Databricks                                                                                      | `[PREENCHER link]`                                                 |
+| **7. Apresentação Final**       | Aula 7 | Apresentação para banca/comitê não técnico + demonstração no Databricks                                                                                      | [Roteiro preliminar](docs/apresentacao_rossmann.md) e [guia da demonstração](docs/demonstracao_rossmann.md). Ensaio final pendente.                                                 |
 
 
 ---
