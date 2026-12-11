@@ -25,3 +25,13 @@ Com a versão real registrada e aprovada, recuperar o manifesto, a assinatura e 
 Para ensaiar um retorno em ambiente autorizado, registrar a versão inicial, a versão de teste, a aprovação da operação e a versão elegível de retorno. Usar o mesmo conjunto de entradas, as mesmas chaves e tolerância numérica documentada antes do ensaio. Após apontar de volta para a versão anterior, reler o alias, repetir a execução e reconciliar o resultado com o lote original. Conservar evidência das três execuções.
 
 O ensaio local deixa em aberto o registro no Unity Catalog, a decisão real, a configuração de permissões, a gravação Delta e a execução no workspace. Houve apoio do OpenAI Codex na implementação, na documentação, nos testes e na revisão.
+
+
+## Execução real em lote e rollback no Databricks (Onda 4)
+
+- **Job run ID:** `411602104383029` (`TERMINATED / SUCCESS`)
+- **Tabela de entrada:** `workspace.rossmann.abt_oot` (`2015-06-15` a `2015-07-31`, `45.852` registros abertos com `Sales > 0`)
+- **Tabela de saída:** `workspace.rossmann.predicoes_lote_oot`
+- **Modelo A (principal):** `hist_gradient_boosting_v1` (`run_id`: `00fc99cb53ce4122b9247dd02411bc13`) — `RMSPE = 0.130333`, `MAE = 649.66`, `RMSE = 938.77`
+- **Modelo B (alternativa de troca):** `ridge_v1` (`run_id`: `a36f35a9b947412c836a2ad6afc30c2a`) — `RMSPE = 0.170538`
+- **Paridade de retorno (`A -> B -> A`):** diferença máxima absoluta observada de `0.0` entre a execução inicial e o retorno ao Modelo A.

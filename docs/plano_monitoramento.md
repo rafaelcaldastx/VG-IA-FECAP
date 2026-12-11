@@ -53,3 +53,19 @@ Execute a suíte na raiz com Python 3.12 e a biblioteca padrão.
 ```text
 python -X utf8 -m unittest discover -s tests -v
 ```
+
+
+## Perfil de drift real observado (`abt_treino` vs `abt_oot`, Onda 4)
+
+- **Job run ID:** `411602104383029`
+- **Tabela de registro:** `workspace.rossmann.monitoramento_drift_oot`
+
+| Variável | PSI | KS | p-valor KS | Status |
+|---|---:|---:|---:|---|
+| `CompetitionDistance` | `0.000109` | `0.002321` | `0.974396` | `estavel` |
+| `Promo` | `0.000000` | `0.038907` | `0.000000` | `estavel` |
+| `DayOfWeek` | `0.005081` | `0.025036` | `0.000000` | `estavel` |
+| `sales_lag_7d` | `0.026665` | `0.044486` | `0.000000` | `estavel` |
+| `sales_ma_28d_lag8` | `0.021347` | `0.057408` | `0.000000` | `estavel` |
+
+- Todas as variáveis monitoradas permaneceram abaixo do limite de atenção (`PSI < 0.10`).
