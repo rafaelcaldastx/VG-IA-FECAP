@@ -6,7 +6,7 @@
 
 No cenário proposto, a previsão ajudaria a equipe comercial a decidir quais lojas e datas merecem revisão primeiro, enquanto ainda há tempo para ajustar o plano de vendas e a organização da equipe.
 
-Este estudo acadêmico usa o caso Rossmann Store Sales. A rotina semanal, os usuários e o financiamento abaixo são hipóteses do grupo. O horizonte de 48 dias identificado na grade externa ainda depende de confirmação nos dados.
+Este estudo acadêmico usa o caso Rossmann Store Sales. A rotina semanal, os usuários e o financiamento abaixo são hipóteses do grupo. A [conferência dos dados](ficha_target_dataset.md) confirmou 48 dias de previsão para cada uma das 856 lojas solicitadas.
 
 | Bloco | Aplicação ao planejamento do varejo |
 |---|---|
