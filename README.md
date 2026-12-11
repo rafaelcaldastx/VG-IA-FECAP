@@ -41,7 +41,7 @@ Propomos que o responsável pelo planejamento comercial examine primeiro as maio
 
 O alvo da regressão supervisionada é `Sales`, o valor vendido por loja e dia. A grade externa identificada tem **48 dias**, ainda sujeitos à conferência dos dados. O estudo não estima vendas por SKU, quantidades de estoque, margem ou lucro, nem determina escalas automaticamente.
 
-O [AI Business Model Canvas](docs/ai_business_canvas.md) apresenta a proposta de valor e o piloto. O [canvas do produto de IA](docs/canvas_produto_ia.md) detalha a decisão, os riscos e o contrato de avaliação. A RMSPE é a candidata a métrica técnica principal. Os pesos e limites aguardam ratificação de Bruno antes da comparação.
+O [AI Business Model Canvas](docs/ai_business_canvas.md) apresenta a proposta de valor e o piloto. O [canvas do produto de IA](docs/canvas_produto_ia.md) detalha a decisão, os riscos e o contrato de avaliação. Bruno Pimentel ratificou integralmente a versão 1.0 do contrato de decisão em 11/12/2026. A RMSPE orientará a seleção entre candidatos elegíveis.
 
 ### Fonte e contingência de acesso
 

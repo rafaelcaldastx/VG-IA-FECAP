@@ -4,7 +4,7 @@
 
 [VG-IA-FECAP](../README.md#ficha-do-grupo) — Rossmann Store Sales — versão 1.0 de 11/12/2026
 
-**Proposta para ratificação de Bruno Pimentel, dono do modelo.** Os critérios abaixo foram formulados antes da comparação de desempenho. Não houve ratificação, treinamento ou escolha de modelo.
+**Contrato V02 ratificado integralmente em 11/12/2026 por Bruno Pimentel, dono do modelo.** A decisão abrange a [versão 1.0 original](https://github.com/rafaelcaldastx/VG-IA-FECAP/blob/c5f6baa963a91a4e42a96c53f61025aee1648528/docs/canvas_produto_ia.md), antes de qualquer comparação de desempenho. A ratificação fixa a regra de avaliação. A aprovação de um modelo dependerá de resultados e decisão independente.
 
 ## 1. Decisão apoiada
 
@@ -26,7 +26,7 @@ Se a previsão superar a referência, o gestor local verificaria se há motivo c
 
 Sejam `y` a venda confirmada, `p` a previsão e `e = p − y`. Um erro negativo indica subprevisão. Um erro positivo indica superprevisão.
 
-| Direção | Consequência possível | Peso proposto por unidade de erro |
+| Direção | Consequência possível | Peso ratificado por unidade de erro |
 |---|---|---|
 | Subprevisão | O gestor pode perceber tarde a necessidade de reforço, com menos tempo para reorganizar a equipe. | a = 1,5 |
 | Superprevisão | O gestor pode reservar capacidade desnecessária e ter de redistribuir tarefas. | b = 1,0 |
@@ -48,7 +48,7 @@ Para cada data prevista, repetir a última venda fechada da mesma loja no mesmo 
 
 ### Indicador de negócio e métricas técnicas
 
-O indicador proposto para o planejamento é a **redução percentual do erro absoluto total** em relação à referência. Para cada método, calcular `E = Σ abs(e)`. Se `E_ref > 0`, o ganho é `100 × (1 − E_candidato / E_ref)`. Um ganho positivo significa menor erro acumulado na previsão. Não equivale a crescimento das vendas ou retorno financeiro.
+O indicador ratificado para o planejamento é a **redução percentual do erro absoluto total** em relação à referência. Para cada método, calcular `E = Σ abs(e)`. Se `E_ref > 0`, o ganho é `100 × (1 − E_candidato / E_ref)`. Um ganho positivo significa menor erro acumulado na previsão. Não equivale a crescimento das vendas ou retorno financeiro.
 
 | Medida técnica | Cálculo e interpretação |
 |---|---|
@@ -60,11 +60,13 @@ O indicador proposto para o planejamento é a **redução percentual do erro abs
 
 Incluir vendas zero no erro absoluto, no MAE, no RMSE, no viés em valor, na perda e no numerador da WMAPE. Informar totais, positivos e exclusões. Sem vendas positivas, as porcentagens que dividem por vendas ficam indefinidas. Não adicionar constante ao denominador. Se faltar uma medida obrigatória, suspender a decisão.
 
-### Contrato de decisão proposto
+<a id="contrato-de-decisão-proposto"></a>
+
+### Contrato de decisão ratificado
 
 Aplicar os limites por janela de avaliação, sem arredondar antes da comparação. As fronteiras são inclusivas, salvo a exigência de vitória sobre a referência. Um ponto percentual (p.p.) é a diferença entre duas taxas expressas em porcentagem.
 
-| Critério | Valor para ratificação | Motivo da proposta |
+| Critério | Valor ratificado | Justificativa |
 |---|---|---|
 | Ganho no erro absoluto | Pelo menos 5% frente à referência | Exigir redução de ao menos uma unidade a cada vinte de erro para justificar avaliar um processo mais complexo. |
 | Cobertura | Pelo menos 95% das chaves previstas na grade devem ter venda válida e madura. Exigir previsão válida em 100% da grade por método, incluída a contingência comum. | Tolerar até uma observação indisponível em vinte, sem permitir que um método retire casos difíceis. |
@@ -76,7 +78,7 @@ Aplicar os limites por janela de avaliação, sem arredondar antes da comparaç�
 
 Para definir porte, ordenar as lojas pela venda diária média no treino, incluindo zeros válidos. Dividir em três grupos de tamanhos tão próximos quanto possível, com desempate por código de loja. Fixar os grupos antes da validação. Tratar lojas sem histórico em faixa separada, se houver. Publicar também erros por horizonte, abertura e promoção quando disponíveis.
 
-**Regra de escolha e rejeição.** Antes de consultar a validação, Bruno deve ratificar o painel, a rotina, as métricas, os pesos, os limites e as exceções. Exigir chaves pareadas, cobertura, medidas definidas e todos os limites. Comparar sempre o candidato menos a referência ao verificar a variação de WMAPE. O candidato deve reduzir a RMSPE da referência em mais de 0,10 p.p. Se nenhum passar, manter a referência válida e registrar a rejeição.
+**Regra de escolha e rejeição.** A ratificação inclui o painel, a rotina, as métricas, os pesos, os limites e as exceções. Exigir chaves pareadas, cobertura, medidas definidas e todos os limites. Comparar sempre o candidato menos a referência ao verificar a variação de WMAPE. O candidato deve reduzir a RMSPE da referência em mais de 0,10 p.p. Se nenhum passar, manter a referência válida e registrar a rejeição.
 
 Entre os elegíveis, considerar empatados os que estiverem até 0,10 p.p. da menor RMSPE. Preferir o menor aumento de WMAPE na pior faixa de porte, depois o menor tempo de geração no mesmo ambiente e, persistindo empate, o menor identificador de execução em ordem lexical. Registrar tempo, memória e frequência de contingências. Congelar a escolha na validação. Repetir os controles no teste e no período posterior reservado (OOT), sem refazer a seleção. Uma falha impede a recomendação. Documentar a limitação, a hipótese para o próximo teste e a necessidade de uma janela inédita.
 
@@ -91,6 +93,6 @@ Entre os elegíveis, considerar empatados os que estiverem até 0,10 p.p. da men
 
 A equipe de desenvolvimento investiga falhas e registra causa, impacto, ação e evidência de recuperação. Bruno coordena a resposta de negócio. A eventual promoção de uma versão cabe a Rafael Caldas Teixeira, após revisão independente. Nenhum resultado numérico substitui essa decisão.
 
-**Histórico das premissas.** Bruno Pimentel é o responsável pelas premissas. A versão 1.0 registra a primeira proposta para comparação prospectiva. Alterações devem identificar no Git a versão anterior, a data, o motivo, o responsável, a diferença e a evidência da decisão de Bruno. A justificativa econômica é relativa. Se o professor exigir equivalência em reais, será necessário confirmar a forma de apresentação e obter base documentada para a conversão.
+**Histórico das premissas.** Bruno Pimentel é o responsável pelas premissas. A versão 1.0 foi ratificada sem alteração dos critérios originais. Alterações devem identificar no Git a versão anterior, a data, o motivo, o responsável, a diferença e a evidência da decisão de Bruno. A justificativa econômica é relativa. Se o professor exigir equivalência em reais, será necessário confirmar a forma de apresentação e obter base documentada para a conversão.
 
 *Referências acadêmicas do professor Lucas Freitas, FECAP. Aula 1, slide 60 e nota. Aula 2, slides 14–17 e laboratório de fechamento do canvas. Aula 4, slides 60–62.*
