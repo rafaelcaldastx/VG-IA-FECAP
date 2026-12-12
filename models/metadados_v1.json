@@ -1,0 +1,75 @@
+{
+  "projeto": "VG-IA-FECAP",
+  "case": "Rossmann Store Sales",
+  "atualizado_em": "2026-12-12",
+  "modelo": {
+    "nome_qualificado_uc": "workspace.rossmann.rossmann_sales_model",
+    "candidato_selecionado": "hist_gradient_boosting_v1",
+    "alias_logico": "@champion",
+    "status_registro_uc": "entidade_criada_sem_versao_fisica",
+    "limitacao_uc": "mlflow.register_model retornou S3UploadFailedError: AccessDenied (s3:PutObject) no Databricks Free Edition Serverless; artefato e metricas preservados no MLflow."
+  },
+  "mlflow": {
+    "workspace_url": "https://dbc-d5d9bc41-91bd.cloud.databricks.com",
+    "experimento_caminho": "/Users/rafa.xp@gmail.com/VG-IA-FECAP/rossmann_experimentos",
+    "experiment_id": "940804641106761",
+    "run_id": "00fc99cb53ce4122b9247dd02411bc13",
+    "runs_comparadas": {
+      "baseline_sazonal_lag7": "baa60ee984bf4a2dbac21d00930893a4",
+      "ridge_v1": "a36f35a9b947412c836a2ad6afc30c2a",
+      "hist_gradient_boosting_v1": "00fc99cb53ce4122b9247dd02411bc13"
+    }
+  },
+  "dados_e_linhagem": {
+    "volume_bruto": "/Volumes/workspace/rossmann/raw/",
+    "hashes_referencia": "config/rossmann_v1.json",
+    "tabelas_delta": {
+      "workspace.rossmann.train": { "versao": 0, "linhas": 1017209 },
+      "workspace.rossmann.store": { "versao": 0, "linhas": 1115 },
+      "workspace.rossmann.test": { "versao": 0, "linhas": 41088 },
+      "workspace.rossmann.sample_submission": { "versao": 0, "linhas": 41088 },
+      "workspace.rossmann.abt_treino": { "linhas": 857764 },
+      "workspace.rossmann.abt_validacao": { "linhas": 53520 },
+      "workspace.rossmann.abt_teste": { "linhas": 53520 },
+      "workspace.rossmann.abt_oot": { "linhas": 52405 }
+    },
+    "regras_leakage": [
+      "Exclusao de Customers contemporaneo",
+      "Lags e medias moveis respeitando disponibilidade por horizonte"
+    ]
+  },
+  "metricas": {
+    "criterio_selecao": "RMSPE em Open = 1 e Sales > 0",
+    "hist_gradient_boosting_v1": {
+      "validacao": { "rmspe": 0.147787, "mae": 731.24 },
+      "teste": { "rmspe": 0.148976, "mae": 745.58 },
+      "oot": { "rmspe": 0.130333, "mae": 649.66 }
+    },
+    "baseline_sazonal_lag7": {
+      "validacao": { "rmspe": 0.467965, "mae": 2590.22 },
+      "teste": { "rmspe": 0.449921, "mae": 2413.58 },
+      "oot": { "rmspe": 0.397002, "mae": 2201.34 }
+    }
+  },
+  "lote_e_monitoramento": {
+    "job_run_id": "411602104383029",
+    "job_nome": "vg_ia_fecap_onda4_lote_drift",
+    "tabela_predicoes": "workspace.rossmann.predicoes_lote_oot",
+    "linhas_preditas_oot": 45852,
+    "paridade_rollback_a_b_a": 0.0,
+    "tabela_drift": "workspace.rossmann.monitoramento_drift_oot",
+    "status_psi": "estavel (todas as variaveis monitoradas com PSI < 0.10)"
+  },
+  "governanca_e_aprovacao": {
+    "dono_modelo": "Bruno Pimentel (github:E3ND)",
+    "desenvolvedores": [
+      "Felipe Ihy (github:ihytado2ki)",
+      "Vinicius Marini Gomes",
+      "Esdras Mendes"
+    ],
+    "aprovador_independente": "Rafael Caldas Teixeira (github:rafaelcaldastx)",
+    "data_aprovacao": "2026-12-11",
+    "decisao": "Aprovado como candidato principal (@champion logico); registro fisico de alias no UC pendente de permissao s3:PutObject no Free Edition.",
+    "model_card": "docs/model_card.md"
+  }
+}

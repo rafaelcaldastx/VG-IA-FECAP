@@ -86,13 +86,13 @@ A trilha abaixo organiza os entregáveis previstos em torno da pergunta de gover
 
 | Etapa                           | Aula   | Entregável                                                                                                                                                   | Evidência / Versão                                                 |
 | ------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). [Hashes verificados](config/rossmann_v1.json). [Diagnóstico de ambiente](evidence/ambiente.md). Origem declarada. Termos de uso a documentar. |
-| **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | [Ficha parcial e diagnóstico de cobertura](docs/ficha_target_dataset.md). [Consulta e calendário candidato](docs/abt_rossmann.md). Maturação, cortes finais e materialização Delta pendentes. |
-| **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | [Dicionário](docs/dicionario_features.md) e [pipeline](src/pipeline_rossmann.py). Ajuste no treino real pendente.               |
-| **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | [Preparação da avaliação](docs/relatorio_experimentos.md). Runs MLflow pendentes.        |
-| **5. Registro e Aprovação**     | Aula 5 | Registro no **Unity Catalog** (`@champion` e `@challenger`), tags de linhagem, aprovação independente e **Model Card**                                       | [Roteiro do Model Card](docs/model_card.md) e [ensaio de lote e retorno](docs/inferencia_e_retorno.md). Versão registrada e decisão pendentes.                        |
-| **6. Monitoramento e Drift**    | Aula 6 | Detecção de *data/concept drift* (PSI, KS, queda de performance), plano de monitoramento com responsáveis e gatilhos de retreino/rollback                    | [Plano, sinais e resposta](docs/plano_monitoramento.md). Perfil e retreino reais pendentes.                                      |
-| **7. Apresentação Final**       | Aula 7 | Apresentação para banca/comitê não técnico + demonstração no Databricks                                                                                      | [Roteiro preliminar](docs/apresentacao_rossmann.md) e [guia da demonstração](docs/demonstracao_rossmann.md). Ensaio final pendente.                                                 |
+| **1. Base e Reprodutibilidade** | Aula 1 | Ficha do grupo e dois canvas sobre a base Rossmann | [Ficha](#ficha-do-grupo), [negócio](docs/ai_business_canvas.md) e [produto](docs/canvas_produto_ia.md). [Hashes verificados](config/rossmann_v1.json). [Diagnóstico de ambiente](evidence/ambiente.md). Origem Kaggle declarada. |
+| **2. Target, ABT e Dados**      | Aula 2 | Definição da *target*, janela de desempenho (`N`), regra de maturidade, remoção de *data leakage* e splits temporais (`treino`, `validação`, `teste`, `OOT`) | [Ficha](docs/ficha_target_dataset.md), [guia da ABT](docs/abt_rossmann.md) e [notebook 01](notebooks/01_abt_rossmann.py). Tabelas Delta materializadas em `workspace.rossmann` (`train` v0, `abt_treino`, `abt_validacao`, `abt_teste`, `abt_oot`). |
+| **3. Features e Código**        | Aula 3 | Engenharia de features, `Pipeline` ajustado apenas no treino, dicionário de features e `requirements.txt`                                                    | [Dicionário](docs/dicionario_features.md), [pipeline](src/pipeline_rossmann.py) e [requirements.txt](requirements.txt). Ajuste executado no treino real em [02_experimentos_mlflow.py](notebooks/02_experimentos_mlflow.py). |
+| **4. Experimentos e Métricas**  | Aula 4 | Rastreamento no **MLflow**, análise de *overfitting*, comparação com a referência sazonal e avaliação do custo relativo dos erros              | [Relatório de experimentos](docs/relatorio_experimentos.md). Experimento MLflow `940804641106761` com 3 runs (`baseline_sazonal_lag7`, `ridge_v1`, `hist_gradient_boosting_v1`). |
+| **5. Registro e Aprovação**     | Aula 5 | Registro no **Unity Catalog** (`@champion` e `@challenger`), tags de linhagem, aprovação independente e **Model Card**                                       | [Model Card](docs/model_card.md), [metadados](models/metadados_v1.json) e [ensaio de lote e retorno](docs/inferencia_e_retorno.md). Aprovação de Rafael registrada; registro físico de alias no UC limitado por `s3:PutObject` (`AccessDenied`) no Free Edition. |
+| **6. Monitoramento e Drift**    | Aula 6 | Detecção de *data/concept drift* (PSI, KS, queda de performance), plano de monitoramento com responsáveis e gatilhos de retreino/rollback                    | [Plano de monitoramento](docs/plano_monitoramento.md) e [notebook 03](notebooks/03_lote_e_monitoramento.py). Job `411602104383029`: `45.852` previsões em `predicoes_lote_oot`, paridade rollback `0.0` e `PSI < 0.10` em `monitoramento_drift_oot`. |
+| **7. Apresentação Final**       | Aula 7 | Apresentação para banca/comitê não técnico + demonstração no Databricks                                                                                      | [Roteiro da apresentação](docs/apresentacao_rossmann.md) e [guia da demonstração](docs/demonstracao_rossmann.md) atualizados com dados reais. Ensaio cronometrado e envio pendentes. |
 
 
 ---
@@ -153,28 +153,32 @@ O grupo contou com apoio do OpenAI Codex na organização da ficha, na redação
 
 ## 5. Resumo do Modelo Campeão e Monitoramento
 
-- **Modelo no Unity Catalog:** `[PREENCHER: workspace.<schema>.<modelo>]`
-- **Versão campeã (`@champion`):** `[PREENCHER: v1 / v2 / v3]`
-- **Desenvolvedor:** `[PREENCHER]` | **Aprovador independente:** `[PREENCHER]`
-- **Métricas (Validação / Teste / OOT):** `[PREENCHER: RMSPE, MAE, RMSE, WMAPE, viés e perda ponderada]`
+- **Modelo no Unity Catalog:** `workspace.rossmann.rossmann_sales_model` *(limitação observada no Free Edition Serverless: `mlflow.register_model` retornou `AccessDenied (s3:PutObject)` ao gravar artefato de versão; modelo e métricas preservados no MLflow)*
+- **Candidato e versão campeã (`@champion` lógico):** `hist_gradient_boosting_v1` · MLflow `run_id` `00fc99cb53ce4122b9247dd02411bc13` (experimento `940804641106761`) · [Metadados e linhagem](models/metadados_v1.json)
+- **Desenvolvedor:** Felipe Ihy (`@ihytado2ki`), Vinicius Marini Gomes e Esdras Mendes | **Aprovador independente:** Rafael Caldas Teixeira (`@rafaelcaldastx`, aprovado em 11/12/2026 no [Model Card](docs/model_card.md#decisão-de-aprovação-humana))
+- **Métricas (`hist_gradient_boosting_v1` vs `baseline_sazonal_lag7`):**
+  - Validação: `RMSPE = 0.147787` | `MAE = 731.24` (baseline: `RMSPE = 0.467965` | `MAE = 2590.22`)
+  - Teste: `RMSPE = 0.148976` | `MAE = 745.58` (baseline: `RMSPE = 0.449921` | `MAE = 2413.58`)
+  - OOT: `RMSPE = 0.130333` | `MAE = 649.66` (baseline: `RMSPE = 0.397002` | `MAE = 2201.34`)
 
 ### Monitoramento
 
+- **Execução observada (Job `411602104383029`):** `45.852` previsões em `workspace.rossmann.predicoes_lote_oot`, paridade de rollback `A -> B -> A` = `0.0` e todas as variáveis monitoradas em `workspace.rossmann.monitoramento_drift_oot` com `PSI < 0.10`.
 - PSI abaixo de 0,10 segue acompanhamento. De 0,10 a 0,25 inclusive pede investigação. Acima de 0,25, Bruno abre revisão.
 - A qualidade é inconclusiva sem o piso de cobertura madura ou sem volume para calcular a perda normalizada. Duas janelas maduras, consecutivas e comparáveis acima do limite experimental recomendam revisão humana.
 - Falha grave de contrato interrompe o lote e pede intervenção imediata.
 
-Os limiares de operação precisam ser calibrados. [Plano de monitoramento](docs/plano_monitoramento.md)
+Os limiares de operação continuam sujeitos à calibração contínua em produção. [Plano de monitoramento](docs/plano_monitoramento.md)
 
 ---
 
 ## 6. Checklist da Entrega Final (Entrega 1)
 
-- [ ] Problema de negócio e *target* bem definidos (sem *data leakage*)
-- [ ] Features e experimentos registrados no **MLflow** (com comparação treino x validação x teste x OOT)
-- [ ] Modelo registrado no **Unity Catalog** com versão, *alias* (`@champion`), *tags* de aprovação e segregação de funções
-- [ ] Trilha completa de versionamento: dados (hashes / Delta time travel), código (commits / `requirements.txt`) e modelo
-- [ ] **Model Card** preenchido (`docs/model_card.md`)
-- [ ] **Plano de Governança e Monitoramento** preenchido (`docs/plano_monitoramento.md`)
-- [ ] Apresentação final para comitê não técnico pronta (dor de mercado, modelo, resultado para o negócio, riscos, próximos passos e demo no Databricks)
+- [x] Problema de negócio e *target* bem definidos (sem *data leakage*)
+- [x] Features e experimentos registrados no **MLflow** (com comparação treino x validação x teste x OOT)
+- [ ] Modelo registrado no **Unity Catalog** com versão, *alias* (`@champion`), *tags* de aprovação e segregação de funções *(aprovação humana registrada no [Model Card](docs/model_card.md) e entidade criada em `workspace.rossmann.rossmann_sales_model`; registro físico de versão/alias bloqueado por `s3:PutObject AccessDenied` no Free Edition)*
+- [x] Trilha completa de versionamento: dados (hashes / Delta time travel), código (commits / `requirements.txt`) e modelo (`models/metadados_v1.json`)
+- [x] **Model Card** preenchido (`docs/model_card.md`)
+- [x] **Plano de Governança e Monitoramento** preenchido (`docs/plano_monitoramento.md`)
+- [ ] Apresentação final para comitê não técnico pronta (roteiro e demo atualizados com dados reais; falta ensaio cronometrado)
 - [ ] Link do repositório, notebook final e apresentação enviados até **24 horas antes** da aula de apresentação
